@@ -1,0 +1,227 @@
+/* AuthStack's own rules, on top of pages-base.css and brand.css.
+
+   The sign-in component renders its buttons in light DOM and leaves their look to the page, so this is the
+   page's half of that contract, written the way a consumer of the package writes it (the class names are in
+   the usage guide). The markup is the component's, so its rows cannot carry relayout classes. */
+
+.authstack-sign-in__btn,
+.authstack-sign-in__ml-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6875rem 1rem;
+    font-family: var(--rl-font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .15s;
+}
+.authstack-sign-in__btn:hover,
+.authstack-sign-in__ml-submit:hover { border-color: var(--text-subtle); }
+/* The home page's preview answers hover, but nothing in it is a link or a control (hero-preview.js). */
+[data-hero-preview] .authstack-sign-in__btn,
+[data-hero-preview] .authstack-sign-in__ml-submit,
+[data-hero-preview] .authstack-sign-in__ml-input { cursor: default; }
+.authstack-sign-in__icon { width: 1.125rem; height: 1.125rem; flex: none; }
+
+/* The magic link form, a labelled email field over a button, and the passkey item, a button. */
+.authstack-sign-in__ml,
+authstack-passkey-sign-in,
+[data-tag="authstack-passkey-sign-in"] { display: flex; flex-direction: column; gap: 0.75rem; }
+.authstack-sign-in__ml-field { display: flex; flex-direction: column; gap: 0.375rem; text-align: left; }
+.authstack-sign-in__ml-label { font-size: 0.875rem; font-weight: 500; color: var(--text-muted); }
+.authstack-sign-in__ml-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6875rem 0.875rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: var(--text);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.authstack-sign-in__ml-input::placeholder { color: var(--text-subtle); }
+div.authstack-sign-in__divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+div.authstack-sign-in__divider::before,
+div.authstack-sign-in__divider::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
+
+/* The home page's hero ends on the package names, small text, and the band under it opens with its own
+   padding: a full band's padding on both sides of the border left a gap that read as empty. Pricing's hero
+   keeps its own, which is the gap above its notes. */
+.section-hero--home { padding-bottom: 2.5rem; }
+/* On a phone the intro's first sentence wraps into even lines, not a full line over "is ready.". A browser
+   balances only the text before a paragraph's first <br>, so the two sentences after it wrap as usual. */
+.section-hero--home .section-body { text-wrap: balance; }
+/* An h2 keeps the browser's margin, 0.83em, which a flex column doesn't collapse: above the demo's heading it
+   added to the band's padding. Below it, enough to match the hero's title over its subtitle. */
+.try-title { margin: 0 0 0.75rem; }
+
+/* ── Add sign-in to an ASP.NET Core app: toggles, the snippets they write, and the sign-in page they draw ──
+   Layout is relayout's. What is here is a toggle, the snippet lines (a block each, so a line just added can be
+   marked), and the browser window round the sign-in page. */
+.try-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4375rem 0.875rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color .15s, color .15s;
+}
+.try-toggle::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    box-sizing: border-box;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+}
+.try-toggle:hover { border-color: var(--text-subtle); }
+.try-toggle[aria-pressed="true"] { color: var(--brand-text); border-color: var(--brand); }
+.try-toggle[aria-pressed="true"]::before { background: currentColor; }
+.try-toggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Three windows: the backend's two files, the frontend's two, and the sign-in page they make, side by side
+   at one width where the code's longest lines fit. Narrower, the two code windows sit side by side over the
+   page, then all three stack. The page keeps a sign-in form's width in a wide window. A pane may still be
+   narrower than its longest line: the line scrolls inside its window, and the page doesn't.
+   The windows of a row stretch to one height, and none of them changes height with a toggle: the two
+   snippets that grow with the providers, appsettings.json and main.ts, show 16 lines and scroll the rest,
+   which keeps a code window about as tall as the sign-in page. The page keeps an invisible copy of itself
+   with every provider on in the same grid cell. The page sits centred in its pane, and its copy too, so
+   the page is centred whatever it holds. */
+.try-panes {
+    display: grid;
+    gap: var(--rl-space-l);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "backend" "frontend" "page";
+}
+.try-backend { grid-area: backend; }
+.try-frontend { grid-area: frontend; }
+.try-result { grid-area: page; }
+@media (min-width: 50rem) {
+    .try-panes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "backend frontend" "page page";
+    }
+}
+@media (min-width: 72rem) {
+    .try-panes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas: "backend frontend page";
+    }
+}
+/* Each column is its caption over its window, which fills the rest of the row (relayout's classes, in
+   index.html). A grid item is at least as wide as its content unless told otherwise. */
+.try-panes > * { min-width: 0; }
+.try-caption { margin: 0; }
+/* position: relative makes it the lines' offsetParent, for scrolling a line just added into view. An edge with
+   lines past it fades out (the classes are set in hero-preview.js), since a scrollbar that only shows while
+   scrolling says nothing. */
+.try-scroll {
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    box-sizing: border-box;
+    height: calc(16lh + 28px);
+    overflow-y: auto;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+}
+.try-scroll--more-above { --fade-top: 2.5rem; }
+.try-scroll--more-below { --fade-bottom: 2.5rem; }
+/* The keyboard stops on each snippet to scroll it (tabindex in index.html). The mask clips anything drawn
+   outside the box, so the ring is drawn inside it. */
+.try-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.try-stage { display: grid; width: 100%; max-width: 22rem; align-self: center; }
+.try-stage > * { grid-area: 1 / 1; align-self: center; min-width: 0; }
+.try-ghost { visibility: hidden; }
+.try-code .code-body { font-size: 0.75rem; line-height: 1.7; padding: 14px 0; }
+.try-code .code-body > * { padding: 0 18px; }
+/* Each file of the window after the first */
+.try-file { border-top: 1px solid var(--border); }
+.try-line { display: block; }
+/* In sign-in.html, the one line the page adds stands out on a band of the brand's tint, the one a line just
+   added flashes with, and the page's own HTML round it steps back to grey. */
+.try-context,
+.try-context [class^="t-"] { color: var(--text-muted); }
+.try-added {
+    background: color-mix(in oklab, var(--brand) 10%, transparent);
+    box-shadow: inset 2px 0 0 var(--brand);
+}
+/* The tag's usual colour falls under 4.5:1 on the band in the dark theme. Mixed with the text colour, light
+   in the dark theme and dark in the light one, it gains contrast in both. */
+.try-added .t-tag { color: color-mix(in oklab, var(--brand-text) 75%, var(--text)); }
+.try-line--new { animation: try-line-new 1.6s ease-out; }
+@keyframes try-line-new {
+    from { background: color-mix(in oklab, var(--brand) 22%, transparent); }
+    to { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .try-line--new { animation: none; }
+}
+
+.page-frame .code-dot { background: var(--border); }
+.page-frame-body { padding: 1.75rem 1.5rem 2rem; background: var(--bg); }
+.page-frame-heading { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; text-align: center; }
+/* The page's own line under the component, as sign-in.html has it */
+.page-frame-terms { margin: 0; font-size: 0.8125rem; color: var(--text-muted); text-align: center; }
+.page-frame-link { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Pricing ──
+   Layout is relayout's: the rows are clusters and the tier cards are stacks. What is left here is the width
+   of a card (the same 304px as lpdf.io's) and the look of the two notes above the tiers, on --bg-elev
+   like the tier cards below them. */
+.pricing-tier,
+.pricing-note {
+    width: 304px;
+    max-width: 100%;
+}
+.pricing-note {
+    box-sizing: border-box;
+    padding: 1rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+}
+.pricing-note-title { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.pricing-note-body  { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6; }
+.pricing-note-icon  { flex: none; color: var(--text-muted); }
+.section-title--sub { font-size: clamp(1.5rem, 3vw, 2rem); }
+
+/* The two bands round the pricing cards. Padding only on the sides and underneath, as lpdf.io's: the notes sit
+   directly under the hero, whose own bottom padding is the gap, and the tiers sit 1.5rem under the notes. */
+.pricing-notes { padding: 0 1.5rem 1.5rem; }
+.pricing-tiers { padding: 0 1.5rem 5rem; }
+
+/* ── Package tiles ──
+   The names of the package tiles are links to their repositories, as the registry names under them are, so they take
+   the brand colour on hover too. This is the site's own rule: pages-base.css is a copy of the shared file and isn't
+   edited here. */
+a.sdk-item-name {
+    transition: color .15s;
+}
+
+a.sdk-item-name:hover {
+    color: var(--brand-text);
+}

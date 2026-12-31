@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>SAML single sign-on | AuthStack Docs</title><link rel="canonical" href="https://authstack.id/docs/saml/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script defer src="/assets/js/analytics.js" data-client-id="0e5e9206-7654-4324-942d-acb56810ca49"></script><link rel="shortcut icon" href="/docs/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.3.5"/><meta name="generator" content="Starlight v0.42.4"/><meta property="og:title" content="SAML single sign-on"/><meta property="og:type" content="article"/><meta property="og:url" content="https://authstack.id/docs/saml/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Sign people in through Okta, Entra ID or any SAML 2.0 IdP: set up in the settings or the admin area, sign-in by email domain, and a setup's mistakes."/><meta property="og:site_name" content="AuthStack Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Sign people in through Okta, Entra ID or any SAML 2.0 IdP: set up in the settings or the admin area, sign-in by email domain, and a setup's mistakes."/><script>(function(){const storageKey = "cs-theme";
+
+    let theme = 'dark';
+    try
+    {
+        const cookie = document.cookie.split('; ').find(c => c.startsWith(`${storageKey}=`))?.split('=')[1];
+        if ((cookie ?? localStorage.getItem(storageKey)) === 'light') theme = 'light';
+    }
+    catch { /* storage blocked: the page stays dark */ }
+    document.documentElement.dataset.theme = theme;
+})();</script><link rel="stylesheet" href="/docs/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.E6TjInZX.css"><style>@layer starlight.components{.card-grid:where(.astro-7qmvx3iy){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-7qmvx3iy)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-7qmvx3iy){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-7qmvx3iy){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-7qmvx3iy)>:nth-child(2n){transform:translateY(var(--stagger-height))}}.sl-link-card:where(.astro-zaaezwya){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-zaaezwya){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-zaaezwya):before{content:"";position:absolute;inset:0}.stack:where(.astro-zaaezwya){flex-direction:column;gap:.5rem}.title:where(.astro-zaaezwya){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-zaaezwya){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-zaaezwya){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-zaaezwya):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-zaaezwya):hover .icon:where(.astro-zaaezwya){color:var(--sl-color-white)}}
+@layer starlight.components{svg:where(.astro-hkc32dio){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+</style><script type="module" src="/docs/_astro/page.Dwipeu-R.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><div class="brand astro-4lmnf4sk"><a href="/" class="site-title astro-4lmnf4sk"><img src="/docs/_astro/authstack-mark.Buq4Z5C1.svg" width="229" height="229" alt="" class="astro-4lmnf4sk"><span class="word astro-4lmnf4sk" translate="no">AuthStack</span></a><div class="sections astro-4lmnf4sk"><a href="/docs/" class="label astro-4lmnf4sk" aria-current="true">Docs</a><a href="/guides/" class="label astro-4lmnf4sk">Guides</a></div></div></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class="astro-by6fddyj astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.BhvQlLS9.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"></div><authstack-theme-toggle class="astro-6kgiinfj"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-6kgiinfj"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-6kgiinfj"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-6kgiinfj"></path></svg></button></authstack-theme-toggle><script type="module">var e=`cs-theme`,t=class extends HTMLElement{connectedCallback(){this.querySelector(`button`)?.addEventListener(`click`,()=>{let t=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=t;try{localStorage.setItem(e,t),document.cookie=`${e}=${t}; max-age=31536000; path=/; SameSite=Lax`}catch{}})}};customElements.define(`authstack-theme-toggle`,t);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div><p class="notice astro-4oan7hod">AuthStack is pre-release. The packages and their APIs can change between releases.</p></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="1iywr6z" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Getting Started</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/start/introduction/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Introduction</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/start/quick-start/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Quick start</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Concepts</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/concepts/auth-flow/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auth flow</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/concepts/security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Backend (.NET)</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Setup</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/configuration/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Configuration reference</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/protect-api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Protecting your API</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Storage</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Choosing a store</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/dynamodb/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">DynamoDB</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/ef-core/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">EF Core</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/redis/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Redis</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/custom/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your own store</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/backend/hooks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Hooks and the lock</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/email/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Email</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/admin/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Admin area</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Frontend</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/frontend/setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Setup</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/frameworks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">React, Vue and Angular</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/components/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Components</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/routing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Routing and redirects</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/styling/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Styling</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/wording/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Wording</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/auth-manager/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">authManager</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/script-tag/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Without a bundler</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/providers/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Providers</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/saml/" aria-current="page" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">SAML single sign-on</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Passkeys</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/passkeys/sign-in/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Passkey sign-in</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/passkeys/manage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Manage passkeys</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/prf/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Unlock with a passkey</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Going live</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/hosting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Origins, proxies and path bases</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/production/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Going to production</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Reference</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/endpoints/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Endpoints</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/errors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP error codes</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/errors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">JavaScript errors</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Exports</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/limits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Limits and lifetimes</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/license/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">License</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"></div><authstack-theme-toggle class="astro-6kgiinfj"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-6kgiinfj"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-6kgiinfj"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-6kgiinfj"></path></svg></button></authstack-theme-toggle></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#configure-a-provider" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Configure a provider</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-apps-saml-settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The app’s SAML settings</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#add-a-provider-in-the-admin-area" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Add a provider in the admin area</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#what-to-give-the-idp" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">What to give the IdP</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#okta" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Okta</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#microsoft-entra-id" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Microsoft Entra ID</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-dashboard-tile" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The dashboard tile</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#in-the-frontend" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">In the frontend</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#sign-in-with-sso" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Sign in with SSO</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#email-domains" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Email domains</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#signed-requests" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Signed requests</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#when-the-setup-doesnt-match" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">When the setup doesn’t match</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#finding-the-misconfigured-side" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Finding the misconfigured side</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#configure-a-provider" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Configure a provider</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-apps-saml-settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The app’s SAML settings</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#add-a-provider-in-the-admin-area" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Add a provider in the admin area</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#what-to-give-the-idp" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">What to give the IdP</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#okta" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Okta</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#microsoft-entra-id" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Microsoft Entra ID</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-dashboard-tile" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The dashboard tile</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#in-the-frontend" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">In the frontend</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#sign-in-with-sso" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Sign in with SSO</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#email-domains" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Email domains</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#signed-requests" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Signed requests</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#when-the-setup-doesnt-match" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">When the setup doesn’t match</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#finding-the-misconfigured-side" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Finding the misconfigured side</span></a></li></ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">SAML single sign-on</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><p>A company that runs Okta, Entra ID or another SAML 2.0 identity provider (IdP) can have its people sign in to
+your app with their work account. Each IdP is an entry under <code dir="auto">AuthStack:Providers</code> with <code dir="auto">Type</code> <code dir="auto">saml</code>, or a
+provider added in the <a href="#add-a-provider-in-the-admin-area">admin area</a>, which takes effect without a redeploy. In
+the frontend, people sign in with a button for the IdP, or by typing their address: its domain picks the IdP
+(see <a href="#sign-in-with-sso">Sign in with SSO</a>).</p>
+<p>A sign-in starts in your app: the backend sends the browser to the IdP with an AuthnRequest, and the IdP posts it
+back with a signed response. A click on the app’s tile in the IdP’s dashboard works too (see
+<a href="#the-dashboard-tile">The dashboard tile</a>). From the response on, it ends as an OAuth sign-in does: a returning
+person is signed in, and a new one confirms their account first.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="configure-a-provider">Configure a provider</h2><a class="sl-anchor-link" href="#configure-a-provider"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Configure a provider”</span></a></div>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.w36nc.css"><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">Providers</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"acme"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"Type"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">saml</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"SpEntityId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">https://app.example.com</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"MetadataUrl"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">https://acme.okta.com/app/exk1234/sso/saml/metadata</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">,</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"EmailDomains"</span><span style="--0:#D6DEEB;--1:#403F53">: [</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">acme.com</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">]</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="&quot;Providers&quot;: {  &quot;acme&quot;: {    &quot;Type&quot;: &quot;saml&quot;,    &quot;SpEntityId&quot;: &quot;https://app.example.com&quot;,    &quot;MetadataUrl&quot;: &quot;https://acme.okta.com/app/exk1234/sso/saml/metadata&quot;,    &quot;EmailDomains&quot;: [&quot;acme.com&quot;]  }}"><div></div></button></div></figure></div>
+<p>The key, <code dir="auto">acme</code> here, is the provider’s id: lower-case letters, digits and hyphens, since it is part of the
+provider’s routes. Use it in the frontend’s <code dir="auto">signInItems</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">SpEntityId</code></td>
+<td><code dir="auto">AuthStack:Saml:SpEntityId</code></td>
+<td>The URI that names your app to the IdP. The IdP’s admin enters it exactly; it is not taken from <code dir="auto">BackendUrl</code>. Several entries may share it. Required here when <a href="#the-apps-saml-settings"><code dir="auto">AuthStack:Saml</code></a> doesn’t set it</td>
+</tr>
+<tr>
+<td><code dir="auto">MetadataUrl</code></td>
+<td>none</td>
+<td>The IdP’s metadata, from which its entity ID, sign-in URL and signing certificates are read: an <code dir="auto">https</code> URL, or <code dir="auto">http</code> on the same machine</td>
+</tr>
+<tr>
+<td><code dir="auto">IdpEntityId</code>, <code dir="auto">SsoUrl</code>, <code dir="auto">IdpCertificate</code></td>
+<td>none</td>
+<td>For an IdP without a metadata URL, in place of <code dir="auto">MetadataUrl</code>: its entity ID, its sign-in URL, and its signing certificate as PEM or as the base64 the IdP shows</td>
+</tr>
+<tr>
+<td><code dir="auto">EmailDomains</code></td>
+<td>none, required</td>
+<td>The address domains this IdP may sign in. See <a href="#email-domains">Email domains</a></td>
+</tr>
+<tr>
+<td><code dir="auto">NameIdFormat</code></td>
+<td><code dir="auto">emailAddress</code></td>
+<td>The NameID format the AuthnRequest asks for: <code dir="auto">emailAddress</code>, or <code dir="auto">persistent</code> with the address in an attribute</td>
+</tr>
+<tr>
+<td><code dir="auto">ForceAuthn</code></td>
+<td><code dir="auto">false</code></td>
+<td>Asks the IdP to prompt again even when the person has a session there</td>
+</tr>
+<tr>
+<td><code dir="auto">SignRequests</code>, <code dir="auto">SpCertificate</code>, <code dir="auto">SpPrivateKey</code></td>
+<td><code dir="auto">false</code></td>
+<td>Signs the AuthnRequest with your app’s certificate and key, both PEM, or with <code dir="auto">AuthStack:Saml</code>’s when the entry sets neither. See <a href="#signed-requests">Signed requests</a></td>
+</tr>
+<tr>
+<td><code dir="auto">MetadataRefreshIntervalHours</code></td>
+<td><code dir="auto">12</code></td>
+<td>How long the IdP’s metadata is kept before it is fetched again</td>
+</tr>
+<tr>
+<td><code dir="auto">HttpTimeoutSeconds</code></td>
+<td><code dir="auto">60</code></td>
+<td>The timeout of a metadata request</td>
+</tr>
+</tbody>
+</table>
+<p>The IdP’s metadata is fetched at the first sign-in, not at startup, so an IdP that can’t be reached doesn’t stop
+your app. A fetch that fails keeps the copy fetched before; with none, the sign-in ends with <code dir="auto">provider_error</code>.</p>
+<p>The app refuses to start on an entry that can’t work, and the message names the setting:</p>
+<ul>
+<li>an id that isn’t lower-case letters, digits and hyphens, or that is <code dir="auto">discover</code>, <code dir="auto">sso</code>, <code dir="auto">magic-link</code> or <code dir="auto">passkey</code></li>
+<li>no <code dir="auto">SpEntityId</code>, here or in <code dir="auto">AuthStack:Saml</code></li>
+<li>neither <code dir="auto">MetadataUrl</code> nor all three of <code dir="auto">IdpEntityId</code>, <code dir="auto">SsoUrl</code> and <code dir="auto">IdpCertificate</code>, or both at once</li>
+<li>a <code dir="auto">MetadataUrl</code> or <code dir="auto">SsoUrl</code> that is neither an <code dir="auto">https</code> URL nor <code dir="auto">http</code> on the same machine</li>
+<li>no <code dir="auto">EmailDomains</code>, or an entry in it with <code dir="auto">@</code> or a wildcard</li>
+<li>a certificate that can’t be read, or <code dir="auto">SignRequests</code> without a certificate and key that belong together</li>
+<li>a <code dir="auto">NameIdFormat</code> other than the two above, or a <code dir="auto">MetadataRefreshIntervalHours</code> of zero or less</li>
+<li>a domain another SAML entry lists too: a domain belongs to one provider</li>
+<li>with the admin area on, an entry whose id, or a domain it lists, is a provider’s added there; the message names
+both</li>
+</ul>
+<p>An <code dir="auto">IdpCertificate</code> that expires within 30 days is a warning in the log at startup.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-apps-saml-settings">The app’s SAML settings</h2><a class="sl-anchor-link" href="#the-apps-saml-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The app’s SAML settings”</span></a></div>
+<p><code dir="auto">AuthStack:Saml</code> holds what every SAML provider of your app shares. A provider added in the admin area takes all
+three from here. An entry under <code dir="auto">AuthStack:Providers</code> takes <code dir="auto">SpEntityId</code> when it doesn’t set one, and the
+certificate and key when it sets neither of its own.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">AuthStack</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#7FDBCA;--1:#096E72">"Saml"</span><span style="--0:#D6DEEB;--1:#403F53">: {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#7FDBCA;--1:#096E72">"SpEntityId"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">https://app.example.com</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">  </span></span><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="&quot;AuthStack&quot;: {  &quot;Saml&quot;: {    &quot;SpEntityId&quot;: &quot;https://app.example.com&quot;  }}"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">SpEntityId</code></td>
+<td>The URI that names your app to every IdP. Required before a provider can be added in the admin area</td>
+</tr>
+<tr>
+<td><code dir="auto">SpCertificate</code>, <code dir="auto">SpPrivateKey</code></td>
+<td>Your app’s signing certificate and its key, both PEM, set together, for the providers that sign requests. See <a href="#signed-requests">Signed requests</a></td>
+</tr>
+</tbody>
+</table>
+<p>The key is the one secret of a SAML setup, and it belongs to your app, so it stays in the settings. Nothing about an
+IdP is secret, which is why a provider can be kept in your store.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="add-a-provider-in-the-admin-area">Add a provider in the admin area</h2><a class="sl-anchor-link" href="#add-a-provider-in-the-admin-area"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Add a provider in the admin area”</span></a></div>
+<p>A B2B app adds a customer’s IdP each time it signs a customer. With the <a href="/docs/backend/admin/">admin area</a> on, your
+team adds, edits, turns off and deletes SAML providers there, and a change takes effect at the next sign-in on every
+instance of your app, with no change of settings and no redeploy. It needs:</p>
+<ul>
+<li><code dir="auto">AuthStack:Saml:SpEntityId</code> set, and <code dir="auto">BackendUrl</code>, or <code dir="auto">Sites</code>, since each provider’s callback is built from them.</li>
+<li>A store that keeps the providers. <code dir="auto">AddDynamoStores</code>, <code dir="auto">AddInMemoryStores</code>, <code dir="auto">AddUserStoreEfCore</code> and
+<code dir="auto">AddAllStoresEfCore</code> register one, and <code dir="auto">AddEphemeralStoresRedis</code> when no store call before it registered one;
+<code dir="auto">AddEphemeralStoresEfCore</code> doesn’t. See <a href="/docs/backend/storage/">Storage</a>. A
+<a href="/docs/backend/storage/custom/#saml-providers">store of your own</a> needs an <code dir="auto">IAuthStackSamlProviderStore</code>.</li>
+</ul>
+<p>Open <strong>SAML</strong> in the admin area and select <strong>Add a SAML provider</strong>. The form shows the values to give the IdP first
+(see <a href="#what-to-give-the-idp">What to give the IdP</a>), filled in with the id you type, so you set up both sides in one
+sitting. Then the provider’s fields: an id, a name for the list, the IdP from its metadata URL or typed in, the email
+domains, and the rest of the settings in the table above but the three of <code dir="auto">AuthStack:Saml</code>.</p>
+<p>A save is checked in full, and each refusal names its field:</p>
+<ul>
+<li>the checks the app makes at startup on an entry, above</li>
+<li>the metadata URL is fetched and read, so a wrong one is refused now and not at someone’s sign-in</li>
+<li>an id the settings use, or that another provider added here has, is refused</li>
+<li>a domain another SAML provider lists, from the settings or added here, is refused</li>
+<li><strong>Sign requests</strong> only when <code dir="auto">AuthStack:Saml</code> has a certificate and key</li>
+</ul>
+<p>A provider’s page then offers <strong>Edit</strong>, <strong>Turn off</strong> and <strong>Delete</strong>. A provider that is off refuses sign-in with
+<code dir="auto">provider_unknown</code> and isn’t found by its domain; its setup and its record of attempts stay, and its SP metadata is
+still served, so its IdP’s admin can import it before you turn it on. Deleting a provider removes its setup and its
+attempts. The accounts made through it stay, with their provider identities, and can sign in another way. Each change
+writes an <code dir="auto">Information</code> line to the log naming the admin, by user id, and the provider.</p>
+<p>The providers in your settings are listed too, marked as such, and changed only in the settings. An entry added to
+the settings later under the id, or with a domain, of a provider added here stops your app at startup, naming both:
+change the entry in the settings, and delete the other provider in the admin area once the app starts if that one is
+to go.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-to-give-the-idp">What to give the IdP</h2><a class="sl-anchor-link" href="#what-to-give-the-idp"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What to give the IdP”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>The IdP asks for</th>
+<th>Give it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entity ID, audience or identifier</td>
+<td><code dir="auto">SpEntityId</code></td>
+</tr>
+<tr>
+<td>Assertion consumer service URL, reply URL or single sign-on URL</td>
+<td><code dir="auto">{BackendUrl}/{prefix}/saml/{id}/callback</code>, HTTP-POST</td>
+</tr>
+<tr>
+<td>Sign-on URL, where a sign-in starts</td>
+<td><code dir="auto">{BackendUrl}/{prefix}/saml/{id}/login</code></td>
+</tr>
+<tr>
+<td>SP metadata, when it can import it</td>
+<td><code dir="auto">{BackendUrl}/{prefix}/saml/{id}/metadata</code></td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">prefix</code> is the one you passed to <code dir="auto">MapOAuthRoutes</code>, <code dir="auto">authstack</code> by default. With <a href="/docs/backend/hosting/#several-sites-one-backend"><code dir="auto">Sites</code></a>,
+each site has its own callback, and the IdP needs all of them; the metadata lists each.</p>
+<p>What your app expects back:</p>
+<ul>
+<li><strong>The address</strong> as the NameID with the EmailAddress format, or a persistent NameID with the address in an
+attribute, the first of <code dir="auto">mail</code>, <code dir="auto">email</code>,
+<code dir="auto">http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress</code> and <code dir="auto">urn:oid:0.9.2342.19200300.100.1.3</code>.
+A transient NameID is refused: it is a new id at every sign-in.</li>
+<li><strong>The name</strong>, if you want one, in <code dir="auto">displayName</code>, or <code dir="auto">givenName</code> and <code dir="auto">sn</code>, or their Microsoft claim URIs, or
+<code dir="auto">firstName</code> and <code dir="auto">lastName</code>. Without one, the name is the address, and the person can change it when they confirm
+their account.</li>
+<li><strong>A signature</strong> over the response, the assertion, or both, with SHA-256 or stronger. An unsigned response, or one
+signed with SHA-1, is refused.</li>
+<li><strong>No encryption</strong> of the assertion: an encrypted one is refused with <code dir="auto">provider_error</code>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="okta">Okta</h2><a class="sl-anchor-link" href="#okta"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Okta”</span></a></div>
+<p>In the Okta Admin Console, an Integrator Free Plan org included:</p>
+<ol>
+<li><strong>Applications</strong> &gt; <strong>Applications</strong> &gt; <strong>Create App Integration</strong>, and pick <strong>SAML 2.0</strong> as the sign-in method.</li>
+<li>Name the app, then in <strong>Configure SAML</strong>:
+<ul>
+<li><strong>Single sign-on URL</strong>: the callback URL. Leave <strong>Use this for Recipient URL and Destination URL</strong> selected.</li>
+<li><strong>Audience URI (SP Entity ID)</strong>: <code dir="auto">SpEntityId</code>.</li>
+<li><strong>Name ID format</strong>: <code dir="auto">EmailAddress</code>, and <strong>Application username</strong>: <code dir="auto">Email</code>. Okta’s default is <code dir="auto">Unspecified</code>,
+and Okta sends the format chosen here whatever your app asks for.</li>
+</ul>
+</li>
+<li>Finish, then on the app’s <strong>Sign On</strong> tab copy the <strong>Metadata URL</strong> into <code dir="auto">MetadataUrl</code>. A name, if you want one,
+goes in <strong>Attribute statements</strong> &gt; <strong>Add expression</strong> on the same tab: <code dir="auto">firstName</code> with <code dir="auto">user.profile.firstName</code>,
+and <code dir="auto">lastName</code> with <code dir="auto">user.profile.lastName</code>. With a <code dir="auto">Persistent</code> NameID, add <code dir="auto">email</code> with <code dir="auto">user.profile.email</code>
+there too, and set <code dir="auto">NameIdFormat</code> to <code dir="auto">persistent</code>.</li>
+<li>On the <strong>Assignments</strong> tab, assign the people or groups who may sign in.</li>
+</ol>
+<p>For an app on several sites, add the other sites’ callbacks under <strong>Show Advanced Settings</strong> &gt; <strong>Other Requestable
+SSO URLs</strong>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="microsoft-entra-id">Microsoft Entra ID</h2><a class="sl-anchor-link" href="#microsoft-entra-id"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Microsoft Entra ID”</span></a></div>
+<p>In the Microsoft Entra admin center:</p>
+<ol>
+<li><strong>Entra ID</strong> &gt; <strong>Enterprise apps</strong> &gt; <strong>All applications</strong> &gt; <strong>New application</strong> &gt; <strong>Create your own
+application</strong>. Name it, pick <strong>Integrate any other application you don’t find in the gallery (Non-gallery)</strong>, and
+<strong>Create</strong>.</li>
+<li><strong>Single sign-on</strong> &gt; <strong>SAML</strong>. In <strong>Basic SAML Configuration</strong>, select <strong>Edit</strong>:
+<ul>
+<li><strong>Identifier (Entity ID)</strong>: <code dir="auto">SpEntityId</code>.</li>
+<li><strong>Reply URL (Assertion Consumer Service URL)</strong>: the callback URL. On an app with several sites, add each
+site’s, and mark the first as the default.</li>
+<li><strong>Sign on URL</strong>: the login URL, so the app’s tile in My Apps starts the sign-in in your app. Entra takes only
+an <code dir="auto">https</code> address here.</li>
+</ul>
+</li>
+<li>In <strong>Attributes &amp; Claims</strong>, the <strong>Unique User Identifier (Name ID)</strong> comes from <code dir="auto">user.userprincipalname</code>. Where a
+person’s user principal name isn’t their email address, set its source to <code dir="auto">user.mail</code>. Entra already sends the
+given name and surname, which become the person’s name.</li>
+<li>In <strong>SAML Certificates</strong>, copy the <strong>App Federation Metadata Url</strong> into <code dir="auto">MetadataUrl</code>. Entra signs with SHA-256
+unless the signing algorithm there is changed to SHA-1, which your app refuses.</li>
+<li>In <strong>Users and groups</strong>, assign the people or groups who may sign in. With <strong>Assignment required?</strong> set to
+<strong>Yes</strong> in <strong>Properties</strong>, only they can.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-dashboard-tile">The dashboard tile</h2><a class="sl-anchor-link" href="#the-dashboard-tile"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The dashboard tile”</span></a></div>
+<p>A tile in the IdP’s dashboard can work two ways:</p>
+<ul>
+<li><strong>It starts the sign-in in your app.</strong> Entra’s tile does this when <strong>Sign on URL</strong> is the login URL. Okta’s
+SAML tiles always post; Okta’s way to a tile that starts in the app is to hide the SAML app’s tile
+(<strong>General</strong> &gt; <strong>App Settings</strong> &gt; <strong>Do not display application icon to users</strong>) and add a <strong>Bookmark App</strong> whose
+URL is the login URL.</li>
+<li><strong>It posts a response nobody asked for.</strong> This is what Okta’s SAML tile does, and Entra’s when no Sign on URL is
+set. AuthStack signs no one in from such a response: anyone with an account at the same IdP could have their own
+response posted from someone else’s browser, and the victim would then work in the attacker’s account. Instead,
+once the response passes its checks, the browser is sent to the login URL. The IdP already has the person’s
+session, so it answers at once, and the person is signed in as if the tile had started there.</li>
+</ul>
+<p>An IdP that answers the restarted sign-ins three times in a row without naming the request ignores your app’s
+requests. The sign-in then ends with <code dir="auto">provider_setup_error</code> and the reason <code dir="auto">request</code>, rather than going round again:
+set the IdP to answer sign-ins your app starts. A person who gives up at a prompt the restart led to and clicks the
+tile again, or who opens the tile twice, is restarted as before.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="in-the-frontend">In the frontend</h2><a class="sl-anchor-link" href="#in-the-frontend"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “In the frontend”</span></a></div>
+<p>Add the provider’s id to <code dir="auto">signInItems</code>, as for an OAuth provider:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">signInItems: [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ id: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">acme</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53">, label: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">Sign in with Acme SSO</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> },</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">],</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="signInItems: [    { id: &#x27;acme&#x27;, label: &#x27;Sign in with Acme SSO&#x27; },],"><div></div></button></div></figure></div>
+<p>The button opens <code dir="auto">/oauth/login?provider=acme</code>, which the backend forwards to the provider’s login URL.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="sign-in-with-sso">Sign in with SSO</h3><a class="sl-anchor-link" href="#sign-in-with-sso"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Sign in with SSO”</span></a></div>
+<p>With many SAML providers, one per customer, a button for each doesn’t fit a sign-in page. Add one <code dir="auto">sso</code> item instead:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="ts"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">signInItems: [</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ id: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">magic-link</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> },</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ type: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">divider</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53">, label: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">or</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> },</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">{ id: </span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#ECC48D;--1:#984E4D">sso</span><span style="--0:#D9F5DD;--1:#111111">'</span><span style="--0:#D6DEEB;--1:#403F53"> },</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">],</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="signInItems: [    { id: &#x27;magic-link&#x27; },    { type: &#x27;divider&#x27;, label: &#x27;or&#x27; },    { id: &#x27;sso&#x27; },],"><div></div></button></div></figure></div>
+<p>The person types their address, and the component posts it to <code dir="auto">/saml/discover</code>, which answers with the provider that
+lists its domain, from the settings or added in the admin area. The browser then goes to that provider’s login. A
+domain no provider that is on lists gets the <code dir="auto">sso_not_found</code> wording. Beside a magic link’s field the item starts as
+a <strong>Sign in with SSO</strong> button that opens its own field, so the page asks for one address at a time; on its own, it
+shows the field at once. See <a href="/docs/frontend/components/">Components</a> for its options.</p>
+<p><code dir="auto">/providers</code> lists <code dir="auto">{ "id": "sso", "type": "sso" }</code> once any SAML provider is. The IdP’s own sign-in page then asks for
+the address again.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="email-domains">Email domains</h2><a class="sl-anchor-link" href="#email-domains"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Email domains”</span></a></div>
+<p>AuthStack finds an account by its email address, so an address that matches an account made through Google or a
+magic link signs in to that account. Without a limit, the admin of one company’s IdP could sign in as anyone at
+another company, by stating their address. So each SAML entry lists the domains its IdP may sign in, and a sign-in
+with an address in any other domain is refused with <code dir="auto">email_unverified</code>.</p>
+<ul>
+<li>A domain matches itself only: <code dir="auto">acme.com</code> lets in <code dir="auto">ann@acme.com</code>, not <code dir="auto">ann@eu.acme.com</code>. List each one; a
+wildcard such as <code dir="auto">*.acme.com</code> stops the app at startup.</li>
+<li>A domain belongs to one provider, which <a href="#sign-in-with-sso">Sign in with SSO</a> relies on: two entries in the
+settings that list it stop the app at startup, and the admin area refuses it for a second provider.</li>
+<li>An app with one IdP lists its own domain.</li>
+<li>The address is proven by the basis <code dir="auto">IdpAsserted</code>: the IdP you configured stated it in a signed assertion. See
+<a href="/docs/providers/#email-verification">Email verification</a>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="signed-requests">Signed requests</h2><a class="sl-anchor-link" href="#signed-requests"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Signed requests”</span></a></div>
+<p>Okta and Entra don’t need signed AuthnRequests. For an IdP that does, make a certificate and key for your app:</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">openssl</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">req</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-x509</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-newkey</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">rsa:2048</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-sha256</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-days</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">730</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-nodes</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">-keyout</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">sp-key.pem</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-out</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">sp-cert.pem</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-subj</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">/CN=app.example.com</span><span style="--0:#D9F5DD;--1:#111111">"</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="openssl req -x509 -newkey rsa:2048 -sha256 -days 730 -nodes \  -keyout sp-key.pem -out sp-cert.pem -subj &quot;/CN=app.example.com&quot;"><div></div></button></div></figure></div>
+<p>Put the contents of <code dir="auto">sp-cert.pem</code> in <code dir="auto">SpCertificate</code> and of <code dir="auto">sp-key.pem</code> in <code dir="auto">SpPrivateKey</code>, and set <code dir="auto">SignRequests</code>.
+Under <code dir="auto">AuthStack:Saml</code>, every provider that signs requests takes them, those added in the admin area among them; on
+an entry, they are that entry’s own. The key is a secret: keep it where your other secrets are, not in
+<code dir="auto">appsettings.json</code>. The SP metadata then lists the certificate, so give the IdP the new metadata.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="when-the-setup-doesnt-match">When the setup doesn’t match</h2><a class="sl-anchor-link" href="#when-the-setup-doesnt-match"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “When the setup doesn’t match”</span></a></div>
+<p>A SAML setup is two systems typed in separately, and a mismatch shows only at the first sign-in. When the response
+doesn’t match the setup, the browser goes to <code dir="auto">/auth/callback?error=provider_setup_error&amp;reason=…</code>, and
+<code dir="auto">&lt;authstack-callback&gt;</code> shows one line naming the check, for the IT admin trying the setup. With the admin area on,
+the redirect may also carry <code dir="auto">ref</code>, the attempt’s reference, which the screen shows for the IT admin to quote to you
+(see <a href="#finding-the-misconfigured-side">Finding the misconfigured side</a>). There is none when the attempt couldn’t be
+kept. The log has the details: the expected and received values, and for the clock, how many seconds off.</p>
+<table>
+<thead>
+<tr>
+<th><code dir="auto">reason</code></th>
+<th>What failed</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">audience</code></td>
+<td>The assertion’s audience isn’t <code dir="auto">SpEntityId</code></td>
+<td>The IdP’s audience or identifier is <code dir="auto">SpEntityId</code>, exactly</td>
+</tr>
+<tr>
+<td><code dir="auto">recipient</code></td>
+<td>The response was addressed to another URL than this site’s callback</td>
+<td>The IdP’s single sign-on URL or reply URL is the callback URL, and behind a proxy, that the forwarded headers give the request the browser’s address</td>
+</tr>
+<tr>
+<td><code dir="auto">issuer</code></td>
+<td>The response comes from another IdP than the configured one</td>
+<td><code dir="auto">MetadataUrl</code> or <code dir="auto">IdpEntityId</code> is this IdP’s, not another app’s or tenant’s</td>
+</tr>
+<tr>
+<td><code dir="auto">signature</code></td>
+<td>Not signed, signed with SHA-1, or signed by a certificate the app doesn’t trust</td>
+<td>Signing is on at the IdP. With <code dir="auto">IdpCertificate</code>, it is the IdP’s current certificate; the log names the thumbprints</td>
+</tr>
+<tr>
+<td><code dir="auto">clock</code></td>
+<td>The assertion is outside its validity window, beyond 2 minutes either way</td>
+<td>The servers’ clocks: the log gives the difference in seconds</td>
+</tr>
+<tr>
+<td><code dir="auto">name_id</code></td>
+<td>No address: a transient NameID, no address in the NameID or the attributes, or the IdP refused the NameID format asked for</td>
+<td>The IdP sends the EmailAddress format, or a persistent NameID with an <code dir="auto">email</code> attribute and <code dir="auto">NameIdFormat</code> set to <code dir="auto">persistent</code>. A transient NameID is refused whatever its attributes</td>
+</tr>
+<tr>
+<td><code dir="auto">request</code></td>
+<td>The IdP answered three restarted sign-ins in a row without naming the request it was sent</td>
+<td>The IdP answers sign-ins your app starts, not only its own tile’s</td>
+</tr>
+</tbody>
+</table>
+<p>Some mistakes on the IdP’s side never reach your app: an IdP that doesn’t know <code dir="auto">SpEntityId</code>, doesn’t have the
+callback URL, or hasn’t assigned the person shows its own error page, and the browser never comes back.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="finding-the-misconfigured-side">Finding the misconfigured side</h2><a class="sl-anchor-link" href="#finding-the-misconfigured-side"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Finding the misconfigured side”</span></a></div>
+<p>With the <a href="/docs/backend/admin/">admin area</a> on, AuthStack keeps a record of each SAML sign-in attempt, from the
+request your app sends to the IdP’s answer, or its absence. Every built-in store keeps it; a
+<a href="/docs/backend/storage/custom/#saml-attempts">store of your own</a> keeps it when it has an attempt store. The admin
+area has a page for each SAML provider: open <strong>SAML</strong> and select the provider. It shows:</p>
+<ul>
+<li><strong>Give these to the IdP:</strong> <code dir="auto">SpEntityId</code>, each site’s callback URL and the SP metadata URL.</li>
+<li><strong>What the app trusts:</strong> the IdP’s entity ID and sign-in URL, your <code dir="auto">EmailDomains</code>, and the IdP’s signing
+certificates with their dates.</li>
+<li><strong>Recent attempts:</strong> the last 200, newest first, with a count of each outcome. Each refused or unanswered attempt
+has a line naming the side to fix and what to change, and <strong>What the IdP sent</strong> beside what your app expected.</li>
+<li><strong>Find by reference:</strong> the <code dir="auto">ref</code> the error screen showed.</li>
+</ul>
+<p>A request with no answer 10 minutes after it went out shows as <strong>No answer</strong>. That is how the mistakes that never
+reach your app show up: the IdP showed the person its own error page. A pattern says more than one attempt, so look
+at the counts first: when no request comes back at all, the IdP’s setup is wrong; when most come back, it is the
+person.</p>
+<table>
+<thead>
+<tr>
+<th>What the page shows</th>
+<th>Side to fix</th>
+<th>What to change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No request comes back</td>
+<td>The IdP</td>
+<td>At the IdP, an app with entity ID <code dir="auto">SpEntityId</code> exists, its callback (Okta: Single sign-on URL; Entra: Reply URL) includes the site’s callback URL, and the person is assigned to the app. The IdP’s own error page names the cause (Entra: an <code dir="auto">AADSTS</code> code)</td>
+</tr>
+<tr>
+<td>Most come back, some don’t</td>
+<td>The IdP</td>
+<td>Those people aren’t assigned to the app at the IdP, or gave up on its sign-in page</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">audience</code></td>
+<td>Both disagree</td>
+<td>Set the IdP’s audience (Okta: Audience URI; Entra: Identifier) to <code dir="auto">SpEntityId</code>, or change <code dir="auto">SpEntityId</code> if the IdP’s value is the one meant</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">recipient</code>, the Destination differs, or there is none</td>
+<td>The app</td>
+<td>The post reached your app, so the address the IdP used works and your app’s idea of its own address is wrong: <code dir="auto">BackendUrl</code>, the site in <code dir="auto">Sites</code>, or the proxy’s forwarded headers</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">recipient</code>, the Destination is right and the Recipient differs or is missing</td>
+<td>The IdP</td>
+<td>Set the IdP’s recipient to the callback URL (Okta: Recipient URL, or Use this for Recipient URL and Destination URL)</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">issuer</code></td>
+<td>The app</td>
+<td><code dir="auto">MetadataUrl</code> or <code dir="auto">IdpEntityId</code> points at another IdP app or tenant</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">signature</code>, signed by a certificate newer than the one trusted</td>
+<td>The app</td>
+<td>The IdP rotated its certificate: use <code dir="auto">MetadataUrl</code>, or put the new certificate, whose thumbprint is shown, in <code dir="auto">IdpCertificate</code></td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">signature</code>, signed by another certificate</td>
+<td>The app</td>
+<td>The configured certificate or metadata belongs to another IdP app</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">signature</code>, signed by the trusted certificate</td>
+<td>The IdP</td>
+<td>The signature doesn’t verify: set the IdP to sign with SHA-256</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">signature</code>, nothing signed</td>
+<td>The IdP</td>
+<td>Turn signing on (Okta: Assertion Signature; Entra: Signing Option)</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">clock</code></td>
+<td>How the app runs</td>
+<td>Check NTP on your app’s servers first. The page shows by how many seconds; when every attempt is off by about the same, it’s a clock</td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">name_id</code></td>
+<td>Both disagree</td>
+<td>Set the IdP to send the EmailAddress format or an <code dir="auto">email</code> attribute, or change <code dir="auto">NameIdFormat</code></td>
+</tr>
+<tr>
+<td>Setup error <code dir="auto">request</code></td>
+<td>The IdP</td>
+<td>It is set for sign-ins from its dashboard only, and ignores your app’s requests</td>
+</tr>
+<tr>
+<td>An address outside <code dir="auto">EmailDomains</code>, and no one gets through</td>
+<td>The app</td>
+<td>Add the domain to <code dir="auto">EmailDomains</code>, if it belongs to that company</td>
+</tr>
+<tr>
+<td>An address outside <code dir="auto">EmailDomains</code>, while others sign in</td>
+<td>Neither side</td>
+<td>That person’s address isn’t one of the company’s domains, as for a guest account</td>
+</tr>
+<tr>
+<td>Request not found, within 10 minutes of its start, or with no start in the record</td>
+<td>How the app runs</td>
+<td>Several app instances on the in-memory store, or the IdP posting to another site than the one the sign-in started on</td>
+</tr>
+<tr>
+<td>Request not found, answered later</td>
+<td>Neither side</td>
+<td>The person took longer than 10 minutes</td>
+</tr>
+<tr>
+<td>The same answer posted twice</td>
+<td>Neither side</td>
+<td>Such as by the browser’s back button. The first one counted</td>
+</tr>
+<tr>
+<td>Sign-in cookie changed</td>
+<td>Neither side</td>
+<td>The sign-in’s cookie came back with another value than your app set: changed in the browser or on the way. Trying again works</td>
+</tr>
+<tr>
+<td>Account locked</td>
+<td>Neither side</td>
+<td>The account is locked in the admin area</td>
+</tr>
+<tr>
+<td>Unreadable response</td>
+<td>Neither side</td>
+<td>Malformed, more than one assertion, or no bearer confirmation. The log names what was wrong, and SAML-tracer shows what the IdP sent</td>
+</tr>
+<tr>
+<td>Sign-in cookie missing</td>
+<td>The app</td>
+<td>Your app isn’t served over HTTPS (the cookie is <code dir="auto">Secure</code>), or the sign-in started on another host than the callback’s site, such as <code dir="auto">www</code> against the bare domain</td>
+</tr>
+<tr>
+<td>The IdP answered with another status</td>
+<td>The IdP</td>
+<td>Its status and message are shown</td>
+</tr>
+<tr>
+<td>The assertion is encrypted</td>
+<td>The IdP</td>
+<td>Turn assertion encryption off</td>
+</tr>
+<tr>
+<td>The IdP’s metadata couldn’t be fetched</td>
+<td>The app</td>
+<td>Check <code dir="auto">MetadataUrl</code>, and that your app can reach it</td>
+</tr>
+</tbody>
+</table>
+<p>The record holds what the checks compare, never what the IdP said about the person: no assertion XML, no attribute
+value, no NameID value, no token or cookie. It keeps the names of the attributes sent, the address’s domain, and the
+account a sign-in reached. To see a response itself, use a browser extension such as SAML-tracer in your own browser.</p>
+<p>Each provider keeps 200 attempts, and a new one replaces the oldest, so a flood of requests to the login or the
+callback can push real attempts out, but never grows the record. Without the admin area nothing is recorded, and the
+log is what’s left. The record is kept by your store: see <a href="/docs/backend/storage/">Storage</a> for its table or keys.</p>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/docs/providers/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Providers</span></span></a><a href="/docs/passkeys/sign-in/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Passkey sign-in</span></span></a></div></footer></div></div></main></div></div></div></div><script type="module">var e=`.main-frame`;function t(){let t=document.querySelector(e);t&&!location.hash&&getComputedStyle(t).overflowY===`auto`&&(t.tabIndex=-1,t.focus({preventScroll:!0}))}var n;function r(e){let t=e.target instanceof Element?e.target.closest(`starlight-tabs [role="tab"]`):null;n=t?{tab:t,top:t.getBoundingClientRect().top}:void 0}function i(){if(!n)return;let{tab:t,top:r}=n;n=void 0;let i=t.getBoundingClientRect().top-r;i&&t.closest(e)?.scrollBy({top:i,behavior:`instant`})}for(let e of[`click`,`keydown`])document.addEventListener(e,r,!0),document.addEventListener(e,i);t();</script></body></html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Error codes | AuthStack Docs</title><link rel="canonical" href="https://authstack.id/docs/backend/errors/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script defer src="/assets/js/analytics.js" data-client-id="0e5e9206-7654-4324-942d-acb56810ca49"></script><link rel="shortcut icon" href="/docs/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.3.5"/><meta name="generator" content="Starlight v0.42.4"/><meta property="og:title" content="Error codes"/><meta property="og:type" content="article"/><meta property="og:url" content="https://authstack.id/docs/backend/errors/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every error code AuthStack's backend answers or redirects with, its HTTP status and routes, and the answers that carry no code, for clients and gateways."/><meta property="og:site_name" content="AuthStack Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every error code AuthStack's backend answers or redirects with, its HTTP status and routes, and the answers that carry no code, for clients and gateways."/><script>(function(){const storageKey = "cs-theme";
+
+    let theme = 'dark';
+    try
+    {
+        const cookie = document.cookie.split('; ').find(c => c.startsWith(`${storageKey}=`))?.split('=')[1];
+        if ((cookie ?? localStorage.getItem(storageKey)) === 'light') theme = 'light';
+    }
+    catch { /* storage blocked: the page stays dark */ }
+    document.documentElement.dataset.theme = theme;
+})();</script><link rel="stylesheet" href="/docs/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.E6TjInZX.css"><style>@layer starlight.components{.card-grid:where(.astro-7qmvx3iy){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-7qmvx3iy)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-7qmvx3iy){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-7qmvx3iy){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-7qmvx3iy)>:nth-child(2n){transform:translateY(var(--stagger-height))}}.sl-link-card:where(.astro-zaaezwya){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-zaaezwya){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-zaaezwya):before{content:"";position:absolute;inset:0}.stack:where(.astro-zaaezwya){flex-direction:column;gap:.5rem}.title:where(.astro-zaaezwya){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-zaaezwya){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-zaaezwya){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-zaaezwya):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-zaaezwya):hover .icon:where(.astro-zaaezwya){color:var(--sl-color-white)}}
+@layer starlight.components{svg:where(.astro-hkc32dio){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+</style><script type="module" src="/docs/_astro/page.Dwipeu-R.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><div class="brand astro-4lmnf4sk"><a href="/" class="site-title astro-4lmnf4sk"><img src="/docs/_astro/authstack-mark.Buq4Z5C1.svg" width="229" height="229" alt="" class="astro-4lmnf4sk"><span class="word astro-4lmnf4sk" translate="no">AuthStack</span></a><div class="sections astro-4lmnf4sk"><a href="/docs/" class="label astro-4lmnf4sk" aria-current="true">Docs</a><a href="/guides/" class="label astro-4lmnf4sk">Guides</a></div></div></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class="astro-by6fddyj astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.BhvQlLS9.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"></div><authstack-theme-toggle class="astro-6kgiinfj"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-6kgiinfj"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-6kgiinfj"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-6kgiinfj"></path></svg></button></authstack-theme-toggle><script type="module">var e=`cs-theme`,t=class extends HTMLElement{connectedCallback(){this.querySelector(`button`)?.addEventListener(`click`,()=>{let t=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=t;try{localStorage.setItem(e,t),document.cookie=`${e}=${t}; max-age=31536000; path=/; SameSite=Lax`}catch{}})}};customElements.define(`authstack-theme-toggle`,t);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div><p class="notice astro-4oan7hod">AuthStack is pre-release. The packages and their APIs can change between releases.</p></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="1iywr6z" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Getting Started</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/start/introduction/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Introduction</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/start/quick-start/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Quick start</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Concepts</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/concepts/auth-flow/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auth flow</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/concepts/security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Backend (.NET)</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Setup</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/configuration/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Configuration reference</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/protect-api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Protecting your API</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Storage</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Choosing a store</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/dynamodb/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">DynamoDB</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/ef-core/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">EF Core</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/redis/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Redis</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/custom/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your own store</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/backend/hooks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Hooks and the lock</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/email/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Email</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/admin/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Admin area</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Frontend</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/frontend/setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Setup</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/frameworks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">React, Vue and Angular</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/components/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Components</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/routing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Routing and redirects</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/styling/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Styling</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/wording/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Wording</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/auth-manager/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">authManager</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/script-tag/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Without a bundler</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/providers/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Providers</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/saml/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">SAML single sign-on</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Passkeys</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/passkeys/sign-in/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Passkey sign-in</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/passkeys/manage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Manage passkeys</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/prf/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Unlock with a passkey</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Going live</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/hosting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Origins, proxies and path bases</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/production/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Going to production</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Reference</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/endpoints/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Endpoints</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/errors/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP error codes</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/errors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">JavaScript errors</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Exports</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/limits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Limits and lifetimes</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/license/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">License</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"></div><authstack-theme-toggle class="astro-6kgiinfj"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-6kgiinfj"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-6kgiinfj"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-6kgiinfj"></path></svg></button></authstack-theme-toggle></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-a-failure-arrives" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How a failure arrives</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#answers-with-no-code" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Answers with no code</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-codes" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The codes</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#by-route" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">By route</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-a-failure-arrives" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How a failure arrives</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#answers-with-no-code" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Answers with no code</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#the-codes" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">The codes</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#by-route" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">By route</span></a></li></ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Error codes</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="sl-heading-wrapper level-h2"><h2 id="how-a-failure-arrives">How a failure arrives</h2><a class="sl-anchor-link" href="#how-a-failure-arrives"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How a failure arrives”</span></a></div>
+<p><strong>From a route the frontend calls with <code dir="auto">fetch</code></strong>, a failure is a status
+and a body:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/docs/_astro/ec.w36nc.css"><script type="module" src="/docs/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="json"><code><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">{ </span><span style="--0:#7FDBCA;--1:#096E72">"error"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">rate_limited</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">, </span><span style="--0:#7FDBCA;--1:#096E72">"message"</span><span style="--0:#D6DEEB;--1:#403F53">: </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#C789D6;--1:#7C5686">Too many sign-in links for this address. Try again later.</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> }</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="{ &quot;error&quot;: &quot;rate_limited&quot;, &quot;message&quot;: &quot;Too many sign-in links for this address. Try again later.&quot; }"><div></div></button></div></figure></div>
+<p><code dir="auto">error</code> is one of the codes below. The <code dir="auto">message</code> is for logs: do not show
+it. The constants are in <code dir="auto">AuthStackErrorCodes</code> in the
+<code dir="auto">AuthStack.Endpoints</code> namespace.</p>
+<p><strong>From a route a browser navigates to</strong>, <code dir="auto">/oauth/login</code>,
+<code dir="auto">/oauth/callback</code>, <code dir="auto">/saml/{id}/login</code> and <code dir="auto">/saml/{id}/callback</code>, a
+failure is a redirect to the frontend’s callback route
+(<code dir="auto">FrontendCallbackPath</code>) with the code in the query string:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">https://app.example.com/auth/callback?error=provider_denied&amp;provider=github</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="https://app.example.com/auth/callback?error=provider_denied&amp;provider=github"><div></div></button></div></figure></div>
+<p><code dir="auto">provider</code> is there when the failure comes after the provider is known:
+<code dir="auto">provider_error</code>, <code dir="auto">provider_denied</code>, <code dir="auto">email_unverified</code>,
+<code dir="auto">email_unverified_action_required</code> and <code dir="auto">user_locked</code>. It is left out of
+<code dir="auto">token_invalid</code>, <code dir="auto">state_replayed</code>, <code dir="auto">csrf_missing</code>, <code dir="auto">csrf_invalid</code>,
+<code dir="auto">provider_unknown</code> and <code dir="auto">validation_error</code>, where the provider is unknown
+or came from the request. A sign-in an extension started goes to the
+extension’s redirect URI with the same parameters, from the callback for
+every code but <code dir="auto">token_invalid</code>, and from <code dir="auto">/oauth/ext-connect</code> for
+<code dir="auto">provider_error</code>. The SAML callback adds <code dir="auto">provider</code> to every code but
+<code dir="auto">provider_unknown</code>, and <code dir="auto">provider_setup_error</code> adds <code dir="auto">reason</code>, the check
+that failed (see <a href="/docs/saml/#when-the-setup-doesnt-match">SAML single sign-on</a>).
+With the admin area on, it may add <code dir="auto">ref</code> too, the attempt’s reference,
+which finds the attempt on the provider’s admin page. There is none when
+the attempt couldn’t be kept. A redirect with one:</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">https://app.example.com/auth/callback?error=provider_setup_error&amp;provider=acme&amp;reason=audience&amp;ref=042Xk3ab</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="https://app.example.com/auth/callback?error=provider_setup_error&amp;provider=acme&amp;reason=audience&amp;ref=042Xk3ab"><div></div></button></div></figure></div>
+<p>The wording the components show for each code is on
+<a href="/docs/frontend/wording/">Wording</a>, and the errors <code dir="auto">authManager</code> throws
+are on <a href="/docs/frontend/errors/">Errors</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="answers-with-no-code">Answers with no code</h2><a class="sl-anchor-link" href="#answers-with-no-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Answers with no code”</span></a></div>
+<p>Some answers carry no <code dir="auto">error</code> body:</p>
+<ul>
+<li><strong>A failure the route does not handle</strong>, such as a store that cannot be
+reached, is a <code dir="auto">500</code> with no body.</li>
+<li><strong>A route that is not mapped</strong> is a <code dir="auto">404</code>: the magic link routes without
+a <code dir="auto">magic-link</code> entry, the passkey routes without a <code dir="auto">passkey</code> entry,
+<code dir="auto">/oauth/ext-connect</code> without <code dir="auto">Extension</code> in <code dir="auto">Flows</code>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-codes">The codes</h2><a class="sl-anchor-link" href="#the-codes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The codes”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>Where</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">token_invalid</code></td>
+<td>400, 404, redirect</td>
+<td><code dir="auto">/exchange</code>, <code dir="auto">/register</code>, callback, SAML callback</td>
+<td>The nonce or state is unknown, malformed, expired or not ours, or <code dir="auto">/register</code>’s state is missing or already used, or an extension’s nonce came without its verifier or with a wrong one, or the nonce was already redeemed, or its user was locked or removed, or its session ended, between the callback and <code dir="auto">/exchange</code>. In the callback redirect: the <code dir="auto">state</code> token failed the same way. From the SAML callback: no <code dir="auto">SAMLResponse</code> or one that can’t be read, a DOCTYPE, not exactly one assertion directly in the response, no bearer confirmation, a time that isn’t one, a request id outside what the signature covers, or a response and its assertion that answer different requests</td>
+</tr>
+<tr>
+<td><code dir="auto">state_replayed</code></td>
+<td>redirect</td>
+<td>callback, SAML callback</td>
+<td>A valid <code dir="auto">state</code> token used twice. From the SAML callback: the request the response answers is unknown, expired, answered already, or another provider’s</td>
+</tr>
+<tr>
+<td><code dir="auto">csrf_missing</code>, <code dir="auto">csrf_invalid</code></td>
+<td>redirect</td>
+<td>callback, SAML callback</td>
+<td>The cookie that ties the callback to the browser that began the sign-in was absent or did not match</td>
+</tr>
+<tr>
+<td><code dir="auto">provider_unknown</code></td>
+<td>400, 404, redirect</td>
+<td><code dir="auto">/oauth/ext-connect</code>, <code dir="auto">/oauth/login</code>, callback, the SAML routes</td>
+<td>The provider is not registered. In the callback redirect: the <code dir="auto">state</code> token named one. From the SAML routes: no SAML provider has the id in the path, a redirect from <code dir="auto">/saml/{id}/login</code> and the callback, a <code dir="auto">404</code> from <code dir="auto">/saml/{id}/metadata</code>; and a provider turned off in the admin area, a redirect from the login and the callback only, since its metadata is still served</td>
+</tr>
+<tr>
+<td><code dir="auto">provider_error</code></td>
+<td>redirect</td>
+<td>callback, <code dir="auto">/oauth/login</code>, <code dir="auto">/oauth/ext-connect</code>, <code dir="auto">/saml/{id}/login</code>, SAML callback</td>
+<td>The code exchange failed, or the provider came back with an error other than <code dir="auto">access_denied</code>, or with no code. From <code dir="auto">/oauth/login</code> and <code dir="auto">/oauth/ext-connect</code>: the provider could not be reached to start the sign-in, such as an OpenID Connect provider whose discovery document could not be fetched. From the SAML routes: the IdP’s metadata could not be fetched, the IdP answered with a status other than Success (and not a denial or a refused NameID format), or it encrypted the assertion</td>
+</tr>
+<tr>
+<td><code dir="auto">provider_denied</code></td>
+<td>redirect</td>
+<td>callback</td>
+<td>The provider came back with <code dir="auto">access_denied</code>: the person cancelled there, or the provider refused. From the SAML callback: the IdP answered <code dir="auto">RequestDenied</code> or <code dir="auto">AuthnFailed</code></td>
+</tr>
+<tr>
+<td><code dir="auto">provider_setup_error</code></td>
+<td>redirect</td>
+<td>SAML callback</td>
+<td>A SAML provider’s setup and the app’s don’t match, on either side. <code dir="auto">reason</code> names the check: <code dir="auto">audience</code>, <code dir="auto">recipient</code>, <code dir="auto">issuer</code>, <code dir="auto">signature</code>, <code dir="auto">clock</code>, <code dir="auto">name_id</code> or <code dir="auto">request</code>, and <code dir="auto">ref</code>, the attempt’s reference when the admin area kept the attempt; see <a href="/docs/saml/#when-the-setup-doesnt-match">SAML single sign-on</a></td>
+</tr>
+<tr>
+<td><code dir="auto">email_unverified</code></td>
+<td>redirect</td>
+<td>callback, SAML callback</td>
+<td>The provider could not prove the address. Terminal for that provider. From the SAML callback: the address is outside the entry’s <code dir="auto">EmailDomains</code></td>
+</tr>
+<tr>
+<td><code dir="auto">email_unverified_action_required</code></td>
+<td>redirect</td>
+<td>callback</td>
+<td>The same, and the person can fix it on their own account, such as a GitHub account with no verified primary address</td>
+</tr>
+<tr>
+<td><code dir="auto">link_expired</code></td>
+<td>404</td>
+<td><code dir="auto">/magic-link/verify</code></td>
+<td>The link was spent, has expired, or is unknown</td>
+</tr>
+<tr>
+<td><code dir="auto">sso_not_found</code></td>
+<td>404</td>
+<td><code dir="auto">/saml/discover</code></td>
+<td>No SAML provider that is on lists the address’s domain, so there is no single sign-on for it</td>
+</tr>
+<tr>
+<td><code dir="auto">user_locked</code></td>
+<td>401, 403, redirect</td>
+<td><code dir="auto">/refresh</code> and the lock gate (401); <code dir="auto">/register</code>, <code dir="auto">/magic-link/verify</code> and the passkey routes (403); callback, SAML callback</td>
+<td>The user is locked. <code dir="auto">/refresh</code> deletes the user’s sessions</td>
+</tr>
+<tr>
+<td><code dir="auto">invalid_email</code></td>
+<td>400</td>
+<td><code dir="auto">/magic-link/send</code>, <code dir="auto">/saml/discover</code></td>
+<td>Not an email address, or not one on its own: a display name around it (<code dir="auto">Ada &lt;ada@example.com&gt;</code>), a domain that ends in a dot, or more than 254 characters. The address is trimmed and lower-cased first</td>
+</tr>
+<tr>
+<td><code dir="auto">validation_error</code></td>
+<td>400, 413, redirect</td>
+<td>the <a href="/docs/backend/endpoints/">routes</a> that take a JSON body, <code dir="auto">/oauth/ext-connect</code>, <code dir="auto">/oauth/login</code>, the SAML login and callback</td>
+<td>The JSON body is missing, not sent as JSON, or not one the route can read, or (<code dir="auto">413</code>) over the server’s request size limit; or <code dir="auto">/register</code>’s name is empty or longer than 256 characters; or <code dir="auto">state</code> is not an S256 challenge, or <code dir="auto">redirect_uri</code> is not one of <code dir="auto">ExtensionRedirectUris</code>; or <code dir="auto">/exchange</code> had no <code dir="auto">state</code>, <code dir="auto">/magic-link/verify</code> no <code dir="auto">token</code>, or <code dir="auto">/oauth/login</code> no <code dir="auto">provider</code>; or, with <code dir="auto">Sites</code>, a request on an address no site names</td>
+</tr>
+<tr>
+<td><code dir="auto">registration_conflict</code></td>
+<td>409</td>
+<td><code dir="auto">/register</code></td>
+<td>Another sign-up made the account for the address at the same moment. Start again</td>
+</tr>
+<tr>
+<td><code dir="auto">rate_limited</code></td>
+<td>429</td>
+<td><code dir="auto">/magic-link/send</code></td>
+<td>Too many sign-in links for this address in the window. The same answer for every address</td>
+</tr>
+<tr>
+<td><code dir="auto">challenge_invalid</code></td>
+<td>400</td>
+<td>passkey <code dir="auto">complete</code></td>
+<td>The challenge is unknown, expired, used, or for the other ceremony. Start again</td>
+</tr>
+<tr>
+<td><code dir="auto">passkey_invalid</code></td>
+<td>401</td>
+<td>passkey <code dir="auto">complete</code></td>
+<td>The authenticator’s response did not verify, including a passkey that keeps a signature counter reporting one no higher than before</td>
+</tr>
+<tr>
+<td><code dir="auto">passkey_unknown</code></td>
+<td>401</td>
+<td><code dir="auto">/passkey/login/complete</code></td>
+<td>The passkey is not registered here, usually one removed on the server but still on the device</td>
+</tr>
+<tr>
+<td><code dir="auto">sign_in_required</code></td>
+<td>401</td>
+<td><code dir="auto">/passkey/register/begin</code>, <code dir="auto">/passkey/register/complete</code>, the devices routes, <code dir="auto">/refresh</code></td>
+<td>A route that needs a signed-in user had none. From <code dir="auto">/passkey/register/complete</code>: the user <code dir="auto">begin</code> named was deleted since. From <code dir="auto">/refresh</code>: no cookie, or its session is gone or expired, including one whose passkey was removed</td>
+</tr>
+<tr>
+<td><code dir="auto">session_revoked</code></td>
+<td>401</td>
+<td><code dir="auto">/refresh</code></td>
+<td>The session was ended: a rotated cookie used again after the grace period, taken as stolen, or a session that a sign-in or refresh wrote while the passkey that signed it in was being removed</td>
+</tr>
+<tr>
+<td><code dir="auto">passkey_not_found</code></td>
+<td>404</td>
+<td>the devices routes</td>
+<td>No such passkey, or it belongs to another user. One code for both</td>
+</tr>
+<tr>
+<td><code dir="auto">invalid_name</code></td>
+<td>400</td>
+<td>rename</td>
+<td>The name is empty, over 64 characters or has a control character</td>
+</tr>
+<tr>
+<td><code dir="auto">server_error</code></td>
+<td>500</td>
+<td><code dir="auto">/magic-link/send</code></td>
+<td>The email template threw, so there was no message to send. A failed delivery is not this: it answers <code dir="auto">200</code>, and only the log says so; see <a href="/docs/backend/email/#when-a-send-fails">Email</a></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="by-route">By route</h2><a class="sl-anchor-link" href="#by-route"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “By route”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Codes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">GET /oauth/login</code></td>
+<td>redirect: <code dir="auto">validation_error</code>, <code dir="auto">provider_unknown</code>, <code dir="auto">provider_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GET /oauth/callback</code></td>
+<td>redirect: <code dir="auto">token_invalid</code>, <code dir="auto">state_replayed</code>, <code dir="auto">csrf_missing</code>, <code dir="auto">csrf_invalid</code>, <code dir="auto">provider_unknown</code>, <code dir="auto">provider_error</code>, <code dir="auto">provider_denied</code>, <code dir="auto">email_unverified</code>, <code dir="auto">email_unverified_action_required</code>, <code dir="auto">user_locked</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GET /oauth/ext-connect</code></td>
+<td>400: <code dir="auto">validation_error</code>, <code dir="auto">provider_unknown</code>; redirect: <code dir="auto">provider_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /saml/discover</code></td>
+<td>400: <code dir="auto">invalid_email</code>, <code dir="auto">validation_error</code>; 404: <code dir="auto">sso_not_found</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GET /saml/{id}/login</code></td>
+<td>400: <code dir="auto">validation_error</code>; redirect: <code dir="auto">provider_unknown</code>, <code dir="auto">provider_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /saml/{id}/callback</code></td>
+<td>400: <code dir="auto">validation_error</code>; redirect: <code dir="auto">token_invalid</code>, <code dir="auto">state_replayed</code>, <code dir="auto">csrf_missing</code>, <code dir="auto">csrf_invalid</code>, <code dir="auto">provider_unknown</code>, <code dir="auto">provider_error</code>, <code dir="auto">provider_denied</code>, <code dir="auto">provider_setup_error</code>, <code dir="auto">email_unverified</code>, <code dir="auto">user_locked</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GET /saml/{id}/metadata</code></td>
+<td>404: <code dir="auto">provider_unknown</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /exchange</code></td>
+<td>400: <code dir="auto">validation_error</code>; 404: <code dir="auto">token_invalid</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /register</code></td>
+<td>400: <code dir="auto">token_invalid</code>, <code dir="auto">validation_error</code>; 403: <code dir="auto">user_locked</code>; 409: <code dir="auto">registration_conflict</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /refresh</code></td>
+<td>401: <code dir="auto">sign_in_required</code>, <code dir="auto">session_revoked</code>, <code dir="auto">user_locked</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /logout</code></td>
+<td>none: <code dir="auto">204</code> whether or not there was a session</td>
+</tr>
+<tr>
+<td><code dir="auto">POST /magic-link/send</code></td>
+<td>400: <code dir="auto">invalid_email</code>, <code dir="auto">validation_error</code>; 413: <code dir="auto">validation_error</code>; 429: <code dir="auto">rate_limited</code>; 500: <code dir="auto">server_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /magic-link/verify</code></td>
+<td>400: <code dir="auto">validation_error</code>; 403: <code dir="auto">user_locked</code>; 404: <code dir="auto">link_expired</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /passkey/register/begin</code></td>
+<td>401: <code dir="auto">sign_in_required</code>; 403: <code dir="auto">user_locked</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /passkey/register/complete</code></td>
+<td>400: <code dir="auto">challenge_invalid</code>, <code dir="auto">validation_error</code>; 401: <code dir="auto">passkey_invalid</code>, <code dir="auto">sign_in_required</code>; 403: <code dir="auto">user_locked</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">POST /passkey/login/begin</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code dir="auto">POST /passkey/login/complete</code></td>
+<td>400: <code dir="auto">challenge_invalid</code>, <code dir="auto">validation_error</code>; 401: <code dir="auto">passkey_invalid</code>, <code dir="auto">passkey_unknown</code>; 403: <code dir="auto">user_locked</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">GET /passkey/devices</code></td>
+<td>401: <code dir="auto">sign_in_required</code>; 403: <code dir="auto">user_locked</code></td>
+</tr>
+<tr>
+<td><code dir="auto">PATCH /passkey/devices/{credentialId}</code></td>
+<td>400: <code dir="auto">invalid_name</code>, <code dir="auto">validation_error</code>; 401: <code dir="auto">sign_in_required</code>; 403: <code dir="auto">user_locked</code>; 404: <code dir="auto">passkey_not_found</code>; 413: <code dir="auto">validation_error</code></td>
+</tr>
+<tr>
+<td><code dir="auto">DELETE /passkey/devices/{credentialId}</code></td>
+<td>401: <code dir="auto">sign_in_required</code>; 403: <code dir="auto">user_locked</code>; 404: <code dir="auto">passkey_not_found</code></td>
+</tr>
+</tbody>
+</table>
+<p>On your own routes, the <a href="/docs/backend/hooks/#the-lock-gate">lock gate</a>
+answers a locked user with <code dir="auto">401</code> and <code dir="auto">user_locked</code>.</p>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/docs/backend/endpoints/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Endpoints</span></span></a><a href="/docs/frontend/errors/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">JavaScript errors</span></span></a></div></footer></div></div></main></div></div></div></div><script type="module">var e=`.main-frame`;function t(){let t=document.querySelector(e);t&&!location.hash&&getComputedStyle(t).overflowY===`auto`&&(t.tabIndex=-1,t.focus({preventScroll:!0}))}var n;function r(e){let t=e.target instanceof Element?e.target.closest(`starlight-tabs [role="tab"]`):null;n=t?{tab:t,top:t.getBoundingClientRect().top}:void 0}function i(){if(!n)return;let{tab:t,top:r}=n;n=void 0;let i=t.getBoundingClientRect().top-r;i&&t.closest(e)?.scrollBy({top:i,behavior:`instant`})}for(let e of[`click`,`keydown`])document.addEventListener(e,r,!0),document.addEventListener(e,i);t();</script></body></html>

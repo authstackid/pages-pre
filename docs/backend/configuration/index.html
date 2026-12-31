@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Configuration reference | AuthStack Docs</title><link rel="canonical" href="https://authstack.id/docs/backend/configuration/"/><link rel="sitemap" href="/docs/sitemap-index.xml"/><script defer src="/assets/js/analytics.js" data-client-id="0e5e9206-7654-4324-942d-acb56810ca49"></script><link rel="shortcut icon" href="/docs/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.3.5"/><meta name="generator" content="Starlight v0.42.4"/><meta property="og:title" content="Configuration reference"/><meta property="og:type" content="article"/><meta property="og:url" content="https://authstack.id/docs/backend/configuration/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Every setting AuthStack's .NET backend reads, in configuration and in code, with its default, the check startup makes, and what a mistake does."/><meta property="og:site_name" content="AuthStack Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Every setting AuthStack's .NET backend reads, in configuration and in code, with its default, the check startup makes, and what a mistake does."/><script>(function(){const storageKey = "cs-theme";
+
+    let theme = 'dark';
+    try
+    {
+        const cookie = document.cookie.split('; ').find(c => c.startsWith(`${storageKey}=`))?.split('=')[1];
+        if ((cookie ?? localStorage.getItem(storageKey)) === 'light') theme = 'light';
+    }
+    catch { /* storage blocked: the page stays dark */ }
+    document.documentElement.dataset.theme = theme;
+})();</script><link rel="stylesheet" href="/docs/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/docs/_astro/common.E6TjInZX.css"><style>@layer starlight.components{.card-grid:where(.astro-7qmvx3iy){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-7qmvx3iy)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-7qmvx3iy){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-7qmvx3iy){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-7qmvx3iy)>:nth-child(2n){transform:translateY(var(--stagger-height))}}.sl-link-card:where(.astro-zaaezwya){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-zaaezwya){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-zaaezwya):before{content:"";position:absolute;inset:0}.stack:where(.astro-zaaezwya){flex-direction:column;gap:.5rem}.title:where(.astro-zaaezwya){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-zaaezwya){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-zaaezwya){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-zaaezwya):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-zaaezwya):hover .icon:where(.astro-zaaezwya){color:var(--sl-color-white)}}
+@layer starlight.components{svg:where(.astro-hkc32dio){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+</style><script type="module" src="/docs/_astro/page.Dwipeu-R.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="header astro-by6fddyj"><div class="title-wrapper sl-flex astro-by6fddyj"><div class="brand astro-4lmnf4sk"><a href="/" class="site-title astro-4lmnf4sk"><img src="/docs/_astro/authstack-mark.Buq4Z5C1.svg" width="229" height="229" alt="" class="astro-4lmnf4sk"><span class="word astro-4lmnf4sk" translate="no">AuthStack</span></a><div class="sections astro-4lmnf4sk"><a href="/docs/" class="label astro-4lmnf4sk" aria-current="true">Docs</a><a href="/guides/" class="label astro-4lmnf4sk">Guides</a></div></div></div><div class="sl-flex print:hidden astro-by6fddyj"><site-search class="astro-by6fddyj astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/docs/_astro/Search.astro_astro_type_script_index_0_lang.BhvQlLS9.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-by6fddyj"><div class="sl-flex social-icons astro-by6fddyj"></div><authstack-theme-toggle class="astro-6kgiinfj"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-6kgiinfj"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-6kgiinfj"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-6kgiinfj"></path></svg></button></authstack-theme-toggle><script type="module">var e=`cs-theme`,t=class extends HTMLElement{connectedCallback(){this.querySelector(`button`)?.addEventListener(`click`,()=>{let t=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=t;try{localStorage.setItem(e,t),document.cookie=`${e}=${t}; max-age=31536000; path=/; SameSite=Lax`}catch{}})}};customElements.define(`authstack-theme-toggle`,t);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div><p class="notice astro-4oan7hod">AuthStack is pre-release. The packages and their APIs can change between releases.</p></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="1iywr6z" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Getting Started</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/start/introduction/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Introduction</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/start/quick-start/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Quick start</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Concepts</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/concepts/auth-flow/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auth flow</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/concepts/security/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Backend (.NET)</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Setup</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/configuration/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Configuration reference</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/protect-api/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Protecting your API</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Storage</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Choosing a store</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/dynamodb/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">DynamoDB</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/ef-core/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">EF Core</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/redis/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Redis</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/storage/custom/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Your own store</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/backend/hooks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Hooks and the lock</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/email/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Email</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/admin/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Admin area</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Frontend</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/frontend/setup/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Setup</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/frameworks/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">React, Vue and Angular</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/components/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Components</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/routing/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Routing and redirects</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/styling/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Styling</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/wording/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Wording</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/auth-manager/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">authManager</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/script-tag/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Without a bundler</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/providers/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Providers</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/saml/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">SAML single sign-on</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Passkeys</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/passkeys/sign-in/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Passkey sign-in</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/passkeys/manage/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Manage passkeys</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/prf/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Unlock with a passkey</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Going live</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/hosting/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Origins, proxies and path bases</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/production/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Going to production</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Reference</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/docs/backend/endpoints/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Endpoints</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/errors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP error codes</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/errors/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">JavaScript errors</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/frontend/reference/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Exports</span></a></li><li class="astro-rmhv4bp6"><a href="/docs/backend/limits/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Limits and lifetimes</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/docs/license/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">License</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"></div><authstack-theme-toggle class="astro-6kgiinfj"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-6kgiinfj"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-6kgiinfj"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-6kgiinfj"></path></svg></button></authstack-theme-toggle></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-it-is-read" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How it is read</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#authstack" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">AuthStack</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#cookies" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Cookies</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#provider-entries" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Provider entries</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#magic-link" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">magic-link</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#passkey" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">passkey</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#in-code" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">In code</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/docs/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#how-it-is-read" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">How it is read</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#authstack" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">AuthStack</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#cookies" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Cookies</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#provider-entries" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Provider entries</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#magic-link" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">magic-link</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#passkey" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">passkey</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#in-code" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">In code</span></a></li></ul></nav></starlight-toc><script type="module" src="/docs/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Configuration reference</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="sl-heading-wrapper level-h2"><h2 id="how-it-is-read">How it is read</h2><a class="sl-anchor-link" href="#how-it-is-read"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How it is read”</span></a></div>
+<p><code dir="auto">AddAuthStack(builder.Configuration)</code> reads the <code dir="auto">AuthStack</code> section. Any
+ASP.NET Core configuration source works: <code dir="auto">appsettings.json</code>, environment
+variables such as <code dir="auto">AuthStack__JwtSecret</code>, user secrets or a secret store.
+Keys are matched without regard to case, as configuration keys are.</p>
+<p>Which providers exist, and whether magic link and passkeys are on, is
+decided from the configuration as it stands when <code dir="auto">AddAuthStack</code> runs. Add
+every configuration source before that call. A provider, <code dir="auto">magic-link</code> or
+<code dir="auto">passkey</code> entry added later, or in code with
+<code dir="auto">Configure&lt;AuthStackOptions&gt;</code>, registers nothing.</p>
+<p>A mistake shows up at one of three moments:</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">AddAuthStack</code> throws</td>
+<td>An <code dir="auto">oidc</code> entry under another id without <code dir="auto">MetadataAddress</code>; a <code dir="auto">magic-link</code> sender of type <code dir="auto">smtp</code> without <code dir="auto">Host</code>, of type <code dir="auto">ses</code> without <code dir="auto">Region</code>, or of a type other than those two</td>
+</tr>
+<tr>
+<td>The app does not start</td>
+<td>Every rule in the tables below, each failure with a message that names the setting</td>
+</tr>
+<tr>
+<td><code dir="auto">MapOAuthRoutes</code> throws</td>
+<td><code dir="auto">AddAdmin</code> with <code dir="auto">AllowAccess</code>, but no <code dir="auto">IAuthStackUserQuery</code> or <code dir="auto">IAuthStackSessionQuery</code> registered</td>
+</tr>
+</tbody>
+</table>
+<p>A license key problem never stops the app; it is a warning in the log.
+See <a href="/docs/license/#setting-the-license-key">License</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="authstack">AuthStack</h2><a class="sl-anchor-link" href="#authstack"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “AuthStack”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Rule at startup</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">JwtSecret</code></td>
+<td>none</td>
+<td>At least 32 characters</td>
+<td>Signs the access tokens. A key derived from it signs the state tokens. Use a random value</td>
+</tr>
+<tr>
+<td><code dir="auto">JwtIssuer</code></td>
+<td>none</td>
+<td>Not empty</td>
+<td>The access token’s <code dir="auto">iss</code> claim, checked on every token</td>
+</tr>
+<tr>
+<td><code dir="auto">JwtAudience</code></td>
+<td>empty</td>
+<td></td>
+<td>The access token’s <code dir="auto">aud</code> claim, checked when set</td>
+</tr>
+<tr>
+<td><code dir="auto">AccessTokenMinutes</code></td>
+<td><code dir="auto">15</code></td>
+<td>None</td>
+<td>Access token lifetime</td>
+</tr>
+<tr>
+<td><code dir="auto">SessionIdleMinutes</code></td>
+<td><code dir="auto">43200</code> (30 days)</td>
+<td>Above 0</td>
+<td>How long a session lasts after its last use. Each <code dir="auto">/refresh</code> extends it</td>
+</tr>
+<tr>
+<td><code dir="auto">SessionAbsoluteMinutes</code></td>
+<td>none</td>
+<td>Above 0, and not less than <code dir="auto">SessionIdleMinutes</code></td>
+<td>A hard limit from the first sign-in, whatever the activity</td>
+</tr>
+<tr>
+<td><code dir="auto">RotationGraceSeconds</code></td>
+<td><code dir="auto">10</code></td>
+<td>0 to 60</td>
+<td>How long after a rotation the old refresh cookie is still accepted, for two tabs refreshing at once. Past it, reuse is treated as theft</td>
+</tr>
+<tr>
+<td><code dir="auto">BackendUrl</code></td>
+<td>none</td>
+<td>Set when any OAuth, OIDC or SAML provider is and <code dir="auto">Sites</code> is not; an absolute <code dir="auto">http</code> or <code dir="auto">https</code> URL with no path, query or fragment</td>
+<td>The backend’s origin, such as <code dir="auto">https://api.example.com</code>. To serve the routes under a path, put it in the prefix; see <a href="/docs/backend/hosting/#the-path-of-the-routes">The path of the routes</a>. The base of the provider callback, <code dir="auto">{BackendUrl}/{prefix}/oauth/callback</code>, and of the frontend addresses when <code dir="auto">FrontendUrl</code> is empty. An app with magic link alone, with or without passkeys, can leave it out when <code dir="auto">FrontendUrl</code> is set</td>
+</tr>
+<tr>
+<td><code dir="auto">FrontendUrl</code></td>
+<td><code dir="auto">BackendUrl</code></td>
+<td>An absolute <code dir="auto">http</code> or <code dir="auto">https</code> URL with no query or fragment, when set. <code dir="auto">FrontendUrl</code> or <code dir="auto">BackendUrl</code> must be set, unless <code dir="auto">Sites</code> is</td>
+<td>The frontend’s origin, exactly: scheme, host and port; for Vite in development that is the Vite port, not the API’s. Where every sign-in ends and the link in a magic-link email goes, and the only origin a hook’s redirect may name</td>
+</tr>
+<tr>
+<td><code dir="auto">Sites</code></td>
+<td>none</td>
+<td>Not with <code dir="auto">FrontendUrl</code> or <code dir="auto">BackendUrl</code>. Each site has a <code dir="auto">BackendUrl</code>, with the rules above, and no two share its origin</td>
+<td>For an app that signs in on several sites with one backend: a list of sites, each a <code dir="auto">BackendUrl</code> and a <code dir="auto">FrontendUrl</code> as above. Each request is on the site whose <code dir="auto">BackendUrl</code> is the address the browser used, and a sign-in begun there ends there; see <a href="/docs/backend/hosting/#several-sites-one-backend">Several sites, one backend</a></td>
+</tr>
+<tr>
+<td><code dir="auto">FrontendCallbackPath</code></td>
+<td><code dir="auto">/auth/callback</code></td>
+<td>Starts with a single <code dir="auto">/</code>, with no query or fragment</td>
+<td>The frontend route every sign-in ends on, where <code dir="auto">&lt;authstack-callback&gt;</code> is mounted. With <code dir="auto">UseHashCallback</code> it goes after <code dir="auto">/#</code></td>
+</tr>
+<tr>
+<td><code dir="auto">UseHashCallback</code></td>
+<td><code dir="auto">false</code></td>
+<td></td>
+<td>Send the browser to <code dir="auto">/#/auth/callback</code> instead of <code dir="auto">/auth/callback</code>, and put the nonce or token after its <code dir="auto">?</code>, for hash-routed apps</td>
+</tr>
+<tr>
+<td><code dir="auto">Flows</code></td>
+<td><code dir="auto">Web</code></td>
+<td></td>
+<td><code dir="auto">Web</code>, <code dir="auto">Extension</code> or <code dir="auto">Web,Extension</code>. <code dir="auto">Extension</code> adds <code dir="auto">GET /oauth/ext-connect</code>; see <a href="/docs/backend/setup/#browser-extensions">Browser extensions</a></td>
+</tr>
+<tr>
+<td><code dir="auto">ExtensionRedirectUris</code></td>
+<td>none</td>
+<td>With <code dir="auto">Extension</code>: at least one, each an absolute <code dir="auto">https</code> URI with no fragment</td>
+<td>The redirect URIs of the browser extensions allowed to sign in, matched exactly</td>
+</tr>
+<tr>
+<td><code dir="auto">UseAccessTokenCookie</code></td>
+<td><code dir="auto">false</code></td>
+<td></td>
+<td>Issue the access token as an HttpOnly cookie, not in the response body. The frontend has to expect the same; nothing detects it. The <a href="/docs/backend/admin/#requirements">admin area</a> does not work with it; see also <a href="/docs/backend/protect-api/#cookie-mode">Cookie mode</a></td>
+</tr>
+<tr>
+<td><code dir="auto">RefreshCookieName</code></td>
+<td><code dir="auto">auth_rt</code></td>
+<td></td>
+<td>The refresh cookie’s name</td>
+</tr>
+<tr>
+<td><code dir="auto">AccessTokenCookieName</code></td>
+<td><code dir="auto">auth_at</code></td>
+<td></td>
+<td>The access-token cookie’s name</td>
+</tr>
+<tr>
+<td><code dir="auto">StateCsrfCookieName</code></td>
+<td><code dir="auto">auth_state_csrf</code></td>
+<td></td>
+<td>The start of the name of the cookie that ties a callback to the sign-in that began in the same browser. Each sign-in has a cookie of its own, named with this and a short hash of its state, so two tabs signing in at once do not overwrite each other</td>
+</tr>
+<tr>
+<td><code dir="auto">RegistrationCookieName</code></td>
+<td><code dir="auto">auth_registration</code></td>
+<td></td>
+<td>The cookie that ties a new person’s pending registration to the browser that signed in, so the state in the URL is of no use in another</td>
+</tr>
+<tr>
+<td><code dir="auto">LicenseKey</code></td>
+<td>empty</td>
+<td>Never stops the app</td>
+<td>The license key from the portal, checked once at startup with no network call. See <a href="/docs/license/#setting-the-license-key">License</a></td>
+</tr>
+<tr>
+<td><code dir="auto">Saml</code></td>
+<td>none</td>
+<td><code dir="auto">SpCertificate</code> and <code dir="auto">SpPrivateKey</code> set together, and belonging together</td>
+<td>What every SAML provider shares: <code dir="auto">SpEntityId</code>, and the signing <code dir="auto">SpCertificate</code> and <code dir="auto">SpPrivateKey</code>. Required before a SAML provider can be added in the admin area; see <a href="/docs/saml/#the-apps-saml-settings">The app’s SAML settings</a></td>
+</tr>
+<tr>
+<td><code dir="auto">Providers</code></td>
+<td>none</td>
+<td>See below</td>
+<td>The providers, keyed by id, and the <code dir="auto">magic-link</code> and <code dir="auto">passkey</code> entries</td>
+</tr>
+</tbody>
+</table>
+<p><code dir="auto">BackendUrl</code> and <code dir="auto">FrontendUrl</code>, and each site’s, lose surrounding
+whitespace and trailing slashes before the check, so
+<code dir="auto">https://api.example.com/</code> gives the same addresses as
+<code dir="auto">https://api.example.com</code>.</p>
+<p>The session settings apply to every sign-in method, passkeys included.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="cookies">Cookies</h2><a class="sl-anchor-link" href="#cookies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Cookies”</span></a></div>
+<p>The cookie settings set the names. Every cookie is <code dir="auto">HttpOnly</code> and
+<code dir="auto">Secure</code>, and <code dir="auto">SameSite=Lax</code> but for the two of a SAML sign-in, which are
+<code dir="auto">SameSite=None</code>: the IdP returns with a cross-site form post, which
+carries no Lax cookie. No setting changes these. With the default prefix:</p>
+<table>
+<thead>
+<tr>
+<th>Cookie</th>
+<th>Path</th>
+<th>Lasts</th>
+<th>Set by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Refresh, <code dir="auto">auth_rt</code></td>
+<td><code dir="auto">/authstack/</code></td>
+<td><code dir="auto">SessionIdleMinutes</code></td>
+<td>Every answer that hands out a session, and each <code dir="auto">/refresh</code>. Cleared by <code dir="auto">/logout</code>, and by a <code dir="auto">/refresh</code> that ends the session it finds, such as a locked user’s or a replayed one. A <code dir="auto">/refresh</code> that finds no session leaves it</td>
+</tr>
+<tr>
+<td>Access token, <code dir="auto">auth_at</code></td>
+<td><code dir="auto">/</code></td>
+<td><code dir="auto">AccessTokenMinutes</code></td>
+<td>The same answers, with <code dir="auto">UseAccessTokenCookie</code> only. Cleared by <code dir="auto">/logout</code></td>
+</tr>
+<tr>
+<td>CSRF, <code dir="auto">auth_state_csrf_</code> and 16 hex characters</td>
+<td><code dir="auto">/authstack/oauth/callback</code></td>
+<td>10 minutes</td>
+<td><code dir="auto">/oauth/login</code> and <code dir="auto">/oauth/ext-connect</code>, one per sign-in. Deleted by the callback</td>
+</tr>
+<tr>
+<td>SAML CSRF, <code dir="auto">auth_state_csrf_</code> and 16 hex characters</td>
+<td><code dir="auto">/authstack/saml/{id}/callback</code></td>
+<td>10 minutes</td>
+<td><code dir="auto">/saml/{id}/login</code>, one per sign-in. Deleted by the callback</td>
+</tr>
+<tr>
+<td>SAML restart, <code dir="auto">auth_state_csrf_saml_restart</code></td>
+<td><code dir="auto">/authstack/saml/{id}/callback</code></td>
+<td>2 minutes from the latest restart</td>
+<td>The SAML callback, when it restarts a response nobody asked for: the number of restarts in a row. Deleted by a callback that doesn’t restart</td>
+</tr>
+<tr>
+<td>Registration, <code dir="auto">auth_registration</code></td>
+<td><code dir="auto">/authstack/</code></td>
+<td>10 minutes</td>
+<td>The callback, for a new person. Deleted by <code dir="auto">/register</code></td>
+</tr>
+</tbody>
+</table>
+<p>The paths come from the prefix you pass to <code dir="auto">MapOAuthRoutes</code>; with an empty
+prefix the refresh and registration cookies’ path is <code dir="auto">/</code>. The browser
+sends a cookie only to its path, so the routes must be reachable at
+exactly that path; see <a href="/docs/backend/hosting/">Hosting</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="provider-entries">Provider entries</h2><a class="sl-anchor-link" href="#provider-entries"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Provider entries”</span></a></div>
+<p>Each entry under <code dir="auto">Providers</code> is keyed by its id, so a flat secret key
+such as <code dir="auto">AuthStack:Providers:github:ClientSecret</code> stays the same whatever
+the order of the entries. <code dir="auto">google</code>, <code dir="auto">github</code> and
+<code dir="auto">microsoft</code> are known by their id; any other id is an OpenID Connect
+provider with <code dir="auto">Type</code> <code dir="auto">oidc</code>, or a SAML identity provider with <code dir="auto">Type</code>
+<code dir="auto">saml</code>. An OAuth or OIDC entry without both a <code dir="auto">ClientId</code> and a
+<code dir="auto">ClientSecret</code> is skipped, and none of its rules apply. One with both that
+nothing serves stops the app at startup. The details are on
+<a href="/docs/providers/">Providers</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Applies to</th>
+<th>Rule at startup</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">Type</code></td>
+<td>empty</td>
+<td>all</td>
+<td>An entry with a client id and secret that nothing serves stops the app</td>
+<td><code dir="auto">oidc</code> or <code dir="auto">saml</code> for any other id. For <code dir="auto">google</code>, <code dir="auto">github</code> and <code dir="auto">microsoft</code> the id decides, and <code dir="auto">Type</code> is only what <code dir="auto">GET /providers</code> reports</td>
+</tr>
+<tr>
+<td><code dir="auto">ClientId</code>, <code dir="auto">ClientSecret</code></td>
+<td>none</td>
+<td>all</td>
+<td></td>
+<td>The OAuth application’s credentials</td>
+</tr>
+<tr>
+<td><code dir="auto">Tenant</code></td>
+<td>none</td>
+<td><code dir="auto">microsoft</code></td>
+<td>Required; not <code dir="auto">organizations</code> with <code dir="auto">TenantRestricted</code></td>
+<td><code dir="auto">common</code>, <code dir="auto">consumers</code>, <code dir="auto">organizations</code> or a tenant id</td>
+</tr>
+<tr>
+<td><code dir="auto">MetadataAddress</code></td>
+<td>none</td>
+<td><code dir="auto">microsoft</code>, any other id</td>
+<td>Required for any other id: <code dir="auto">AddAuthStack</code> throws without it</td>
+<td>The discovery document. For <code dir="auto">microsoft</code> it is built from <code dir="auto">Tenant</code> when empty</td>
+</tr>
+<tr>
+<td><code dir="auto">Scopes</code></td>
+<td><code dir="auto">openid email profile</code></td>
+<td><code dir="auto">google</code>, <code dir="auto">microsoft</code>, any other id</td>
+<td></td>
+<td>The scopes sent to the provider. GitHub always asks for <code dir="auto">user:email</code></td>
+</tr>
+<tr>
+<td><code dir="auto">IssuerOverride</code></td>
+<td>none</td>
+<td><code dir="auto">google</code>, any other id</td>
+<td></td>
+<td>The issuer to accept in place of the discovery document’s</td>
+</tr>
+<tr>
+<td><code dir="auto">MetadataRefreshIntervalHours</code></td>
+<td><code dir="auto">12</code></td>
+<td><code dir="auto">google</code>, <code dir="auto">microsoft</code>, any other id</td>
+<td></td>
+<td>How often the discovery document and the signing keys are fetched again in the background</td>
+</tr>
+<tr>
+<td><code dir="auto">HttpTimeoutSeconds</code></td>
+<td><code dir="auto">60</code></td>
+<td>all</td>
+<td>From 1 to 2147483, the longest .NET’s <code dir="auto">HttpClient</code> takes</td>
+<td>The timeout of each request AuthStack makes to the provider</td>
+</tr>
+<tr>
+<td><code dir="auto">EmailTrust</code></td>
+<td>the provider’s strictest basis</td>
+<td>all</td>
+<td>Required for <code dir="auto">microsoft</code>; not empty; only bases the provider can produce</td>
+<td>Which proofs of the address this deployment accepts; see <a href="/docs/providers/#email-verification">Email verification</a></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="magic-link">magic-link</h2><a class="sl-anchor-link" href="#magic-link"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “magic-link”</span></a></div>
+<p>The <code dir="auto">magic-link</code> entry turns on magic link once <code dir="auto">FromAddress</code> is set. See
+<a href="/docs/backend/email/">Email</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Rule at startup</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">FromAddress</code></td>
+<td>none</td>
+<td></td>
+<td>The sender. Email is off until it is set</td>
+</tr>
+<tr>
+<td><code dir="auto">TokenTtlMinutes</code></td>
+<td><code dir="auto">15</code></td>
+<td>None</td>
+<td>How long a sign-in link works</td>
+</tr>
+<tr>
+<td><code dir="auto">SendLimit.MaxSends</code></td>
+<td><code dir="auto">3</code></td>
+<td>Above 0</td>
+<td>How many sign-in links one address is sent in a window</td>
+</tr>
+<tr>
+<td><code dir="auto">SendLimit.WindowMinutes</code></td>
+<td><code dir="auto">10</code></td>
+<td>Above 0</td>
+<td>How long that window lasts, from the first send in it</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.Type</code></td>
+<td><code dir="auto">smtp</code></td>
+<td><code dir="auto">smtp</code> or <code dir="auto">ses</code>: <code dir="auto">AddAuthStack</code> throws otherwise</td>
+<td>The built-in sender</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.Host</code></td>
+<td>none</td>
+<td>Required for <code dir="auto">smtp</code>: <code dir="auto">AddAuthStack</code> throws without it</td>
+<td>The mail server</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.Port</code></td>
+<td><code dir="auto">587</code></td>
+<td></td>
+<td>The port</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.UseStartTls</code></td>
+<td><code dir="auto">false</code></td>
+<td></td>
+<td>Upgrade the connection with STARTTLS</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.UseSsl</code></td>
+<td><code dir="auto">false</code></td>
+<td><code dir="auto">false</code> for <code dir="auto">smtp</code>, with or without <code dir="auto">UseStartTls</code></td>
+<td>Implicit SSL, port 465, which the built-in sender does not support</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.Username</code>, <code dir="auto">Sender.Password</code></td>
+<td>none</td>
+<td></td>
+<td>Credentials, if the server needs them</td>
+</tr>
+<tr>
+<td><code dir="auto">Sender.Region</code></td>
+<td>none</td>
+<td>Required for <code dir="auto">ses</code>: <code dir="auto">AddAuthStack</code> throws without it</td>
+<td>The SES region. Credentials come from the AWS chain</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="passkey">passkey</h2><a class="sl-anchor-link" href="#passkey"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “passkey”</span></a></div>
+<p>The <code dir="auto">passkey</code> entry turns on passkeys once <code dir="auto">RelyingPartyId</code> is set. It
+needs another sign-in method beside it, a <code dir="auto">magic-link</code> entry or an OAuth
+or OIDC provider: without one the app does not start. See
+<a href="/docs/passkeys/sign-in/#backend">Passkey sign-in</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Rule at startup</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">RelyingPartyId</code></td>
+<td>none</td>
+<td>A bare domain, with no scheme, port or path</td>
+<td>The domain passkeys are bound to. Changing it later strands every passkey</td>
+</tr>
+<tr>
+<td><code dir="auto">RelyingPartyName</code></td>
+<td>none</td>
+<td>Not empty</td>
+<td>The name the browser shows in its prompt</td>
+</tr>
+<tr>
+<td><code dir="auto">Origins</code></td>
+<td><code dir="auto">FrontendUrl</code>, else <code dir="auto">BackendUrl</code>; with <code dir="auto">Sites</code>, each site’s</td>
+<td>At least one, each on <code dir="auto">RelyingPartyId</code></td>
+<td>The origins the ceremonies may run on</td>
+</tr>
+<tr>
+<td><code dir="auto">ChallengeTtlMinutes</code></td>
+<td><code dir="auto">5</code></td>
+<td>Above 0</td>
+<td>How long a sign-in challenge, or one for adding a passkey, stays valid</td>
+</tr>
+<tr>
+<td><code dir="auto">EnablePrf</code></td>
+<td><code dir="auto">false</code></td>
+<td></td>
+<td>Also ask the passkey for its PRF output</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="in-code">In code</h2><a class="sl-anchor-link" href="#in-code"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “In code”</span></a></div>
+<p>These are set in <code dir="auto">Program.cs</code>, not in configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Call or option</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">MapOAuthRoutes(prefix)</code></td>
+<td><code dir="auto">"authstack"</code></td>
+<td>Mounts the routes under the prefix. An empty prefix puts them at the root</td>
+</tr>
+<tr>
+<td><code dir="auto">AddDynamoStores(o =&gt; …)</code>: <code dir="auto">TablePrefix</code>, <code dir="auto">ServiceUrl</code></td>
+<td>empty, none</td>
+<td>See <a href="/docs/backend/storage/dynamodb/">DynamoDB</a></td>
+</tr>
+<tr>
+<td><code dir="auto">AddAllStoresEfCore(o =&gt; …)</code> and the other EF Core calls: <code dir="auto">TablePrefix</code>, <code dir="auto">RotationTombstoneTtl</code></td>
+<td><code dir="auto">authstack_</code>, 60 seconds</td>
+<td>See <a href="/docs/backend/storage/ef-core/">EF Core</a>. Startup refuses a <code dir="auto">RotationTombstoneTtl</code> shorter than <code dir="auto">RotationGraceSeconds</code></td>
+</tr>
+<tr>
+<td><code dir="auto">AddEphemeralStoresRedis(o =&gt; …)</code>: <code dir="auto">KeyPrefix</code>, <code dir="auto">RotationTombstoneTtl</code></td>
+<td><code dir="auto">authstack:</code>, 60 seconds</td>
+<td>See <a href="/docs/backend/storage/redis/">Redis</a>. The same rule</td>
+</tr>
+<tr>
+<td><code dir="auto">WithHooks&lt;T&gt;()</code></td>
+<td>none</td>
+<td>Your hooks; see <a href="/docs/backend/hooks/">Hooks and the lock</a></td>
+</tr>
+<tr>
+<td><code dir="auto">AddAdmin(a =&gt; a.AllowAccess(…))</code></td>
+<td>off</td>
+<td>The admin area; see <a href="/docs/backend/admin/">Admin area</a></td>
+</tr>
+<tr>
+<td><code dir="auto">UseMagicLinkTemplate(…)</code>, <code dir="auto">IEmailSender</code></td>
+<td>built in</td>
+<td>Your own message and sender; see <a href="/docs/backend/email/">Email</a></td>
+</tr>
+<tr>
+<td><code dir="auto">AddAuthStackJwtBearer(scheme)</code></td>
+<td><code dir="auto">"Bearer"</code></td>
+<td>Access-token checks on your own routes; see <a href="/docs/backend/protect-api/">Protecting your API</a></td>
+</tr>
+<tr>
+<td><code dir="auto">UseAuthStackLockGate(cacheDuration)</code></td>
+<td>15 seconds</td>
+<td>Refuses a locked user on your own routes; see <a href="/docs/backend/hooks/#the-lock-gate">The lock gate</a></td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"><a href="/docs/backend/setup/" rel="prev" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span class="astro-b5raizh3">Previous<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Setup</span></span></a><a href="/docs/backend/protect-api/" rel="next" class="astro-b5raizh3"><svg aria-hidden="true" class="astro-b5raizh3 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;"><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span class="astro-b5raizh3">Next<br class="astro-b5raizh3"><span class="link-title astro-b5raizh3">Protecting your API</span></span></a></div></footer></div></div></main></div></div></div></div><script type="module">var e=`.main-frame`;function t(){let t=document.querySelector(e);t&&!location.hash&&getComputedStyle(t).overflowY===`auto`&&(t.tabIndex=-1,t.focus({preventScroll:!0}))}var n;function r(e){let t=e.target instanceof Element?e.target.closest(`starlight-tabs [role="tab"]`):null;n=t?{tab:t,top:t.getBoundingClientRect().top}:void 0}function i(){if(!n)return;let{tab:t,top:r}=n;n=void 0;let i=t.getBoundingClientRect().top-r;i&&t.closest(e)?.scrollBy({top:i,behavior:`instant`})}for(let e of[`click`,`keydown`])document.addEventListener(e,r,!0),document.addEventListener(e,i);t();</script></body></html>

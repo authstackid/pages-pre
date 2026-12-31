@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add('js');try{var _c=document.cookie.split('; ').find(function(r){return r.startsWith('cs-theme=')});var _t=(_c&&_c.split('=')[1])||localStorage.getItem('cs-theme');if(_t)document.documentElement.setAttribute('data-theme',_t)}catch(e){}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- seo:start -->
+    <title>AuthStack — Auth as config</title>
+    <meta name="description" content="Sign-in for ASP.NET Core apps, set up in configuration: OIDC and SAML providers, GitHub, passkeys and magic links, with redirects and sessions handled." />
+    <link rel="canonical" href="https://authstack.id/" />
+    <meta property="og:title" content="AuthStack — Auth as config" />
+    <meta property="og:description" content="Sign-in for ASP.NET Core apps, set up in configuration: OIDC and SAML providers, GitHub, passkeys and magic links, with redirects and sessions handled." />
+    <meta property="og:url" content="https://authstack.id/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://authstack.id/assets/images/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- seo:end -->
+    <link rel="icon" href="/assets/favicon.ico" />
+    <link rel="stylesheet" href="/assets/css/relayout.css" />
+    <link rel="stylesheet" href="/assets/css/pages-base.css" />
+    <link rel="stylesheet" href="/assets/css/brand.css" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <script defer src="/assets/js/product-pages.js"></script>
+    <script defer src="/assets/js/authstack-ui.umd.js"></script>
+    <script type="module" src="/assets/js/hero-preview.js"></script>
+    <script defer src="/assets/js/analytics.js" data-client-id="0e5e9206-7654-4324-942d-acb56810ca49"></script>
+</head>
+<body>
+    <site-nav product="authstack" variant="home" data-prerendered>
+            <nav class="nav">
+                <div class="nav-inner rl-row rl-justify-between rl-align-center">
+                    <div class="rl-row rl-gap-2xl rl-align-center">
+                        
+            <a class="nav-logo" href="/">
+                <img alt="" class="nav-logo-mark" src="/assets/images/authstack-mark.svg">
+                <span class="nav-logo-word">AuthStack</span>
+            </a>
+        
+                    </div>
+                    <div class="rl-row rl-gap-l rl-align-center">
+                        
+            <button class="theme-btn" aria-label="Toggle theme">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z"></path></svg>
+            </button>
+        
+                    </div>
+                </div>
+            </nav>
+        </site-nav>
+    <main class="rl-column">
+        <section id="hero" class="section section-hero section-hero--home">
+            <div class="hero-glow"></div>
+            <div class="container rl-column rl-gap-2xl">
+                <div class="rl-column rl-align-center rl-text-center rl-gap-l">
+                    <div class="rl-row rl-gap-s rl-justify-center">
+                        <span class="badge">Pre-release</span>
+                    </div>
+                    <h1 class="section-title section-title--hero">
+                        <span class="hero-title">Auth as config</span>
+                    </h1>
+                    <p class="section-body">Configure your providers and add the web components to your&nbsp;UI.<br />AuthStack handles the redirects, callbacks, token exchange and&nbsp;sessions.<br />Supports OIDC and SAML providers, GitHub, passkeys and magic links.</p>
+                </div>
+
+                <div class="rl-row rl-gap-m rl-justify-center">
+                    <a href="/docs/" class="btn btn-brand btn-lg">Documentation</a>
+                </div>
+
+                <div class="rl-column rl-gap-xl rl-align-center rl-text-center">
+                    <p class="hero-note">An ASP.NET Core package for the backend,<br />and framework-agnostic web components for the sign-in UI.</p>
+                    <div class="sdk-strip">
+                        <div class="sdk-item">
+                            <svg class="sdk-icon-fa sdk-icon-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M278.7 64.7C296 68.4 307 85.4 303.3 102.7L284.2 192L410.7 192L432.7 89.3C436.4 72 453.4 61 470.7 64.7C488 68.4 499 85.4 495.3 102.7L476.2 192L544 192C561.7 192 576 206.3 576 224C576 241.7 561.7 256 544 256L462.4 256L435 384L502.8 384C520.5 384 534.8 398.3 534.8 416C534.8 433.7 520.5 448 502.8 448L421.2 448L399.2 550.7C395.5 568 378.5 579 361.2 575.3C343.9 571.6 332.9 554.6 336.6 537.3L355.7 448L229.2 448L207.2 550.7C203.5 568 186.5 579 169.2 575.3C151.9 571.6 140.9 554.6 144.6 537.3L163.8 448L96 448C78.3 448 64 433.7 64 416C64 398.3 78.3 384 96 384L177.6 384L205 256L137.2 256C119.5 256 105.2 241.7 105.2 224C105.2 206.3 119.5 192 137.2 192L218.8 192L240.8 89.3C244.4 72 261.4 61 278.7 64.7zM270.4 256L243 384L369.5 384L396.9 256L270.4 256z"/></svg>
+                            <a class="sdk-item-name" href="https://github.com/authstackid/authstack-dotnet" target="_blank" rel="noopener noreferrer" aria-label="ASP.NET Core backend on GitHub">ASP.NET Core</a>
+                            <span class="sdk-item-links">
+                                <a href="https://www.nuget.org/packages/AuthStack" target="_blank" rel="noopener noreferrer">NuGet</a>
+                            </span>
+                        </div>
+                        <div class="sdk-item">
+                            <svg class="sdk-icon-fa sdk-icon-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M392.8 65.2C375.8 60.3 358.1 70.2 353.2 87.2L225.2 535.2C220.3 552.2 230.2 569.9 247.2 574.8C264.2 579.7 281.9 569.8 286.8 552.8L414.8 104.8C419.7 87.8 409.8 70.1 392.8 65.2zM457.4 201.3C444.9 213.8 444.9 234.1 457.4 246.6L530.8 320L457.4 393.4C444.9 405.9 444.9 426.2 457.4 438.7C469.9 451.2 490.2 451.2 502.7 438.7L598.7 342.7C611.2 330.2 611.2 309.9 598.7 297.4L502.7 201.4C490.2 188.9 469.9 188.9 457.4 201.4zM182.7 201.3C170.2 188.8 149.9 188.8 137.4 201.3L41.4 297.3C28.9 309.8 28.9 330.1 41.4 342.6L137.4 438.6C149.9 451.1 170.2 451.1 182.7 438.6C195.2 426.1 195.2 405.8 182.7 393.3L109.3 320L182.6 246.6C195.1 234.1 195.1 213.8 182.6 201.3z"/></svg>
+                            <a class="sdk-item-name" href="https://github.com/authstackid/authstack-ui" target="_blank" rel="noopener noreferrer" aria-label="Web components on GitHub">Web components</a>
+                            <span class="sdk-item-links">
+                                <a href="https://www.npmjs.com/package/@authstackid/authstack-ui" target="_blank" rel="noopener noreferrer">npm</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section section-sunken">
+            <div class="container rl-column rl-gap-2xl">
+                <div class="rl-column rl-gap-l rl-align-center rl-text-center">
+                    <h2 class="section-title section-title--sub try-title">Add sign-in to an ASP.NET&nbsp;Core app in minutes</h2>
+                    <p class="hero-note">Configure AuthStack and your providers in the backend.<br />List them in the frontend with your own labels, and put the sign-in component on your page.</p>
+                </div>
+
+                <div class="rl-column rl-gap-l try">
+                    <div class="rl-row rl-gap-s rl-justify-center" role="group" aria-label="Providers">
+                        <button type="button" class="try-toggle" data-provider="google" aria-pressed="true">Google</button>
+                        <button type="button" class="try-toggle" data-provider="microsoft" aria-pressed="true">Microsoft</button>
+                        <button type="button" class="try-toggle" data-provider="github" aria-pressed="false">GitHub</button>
+                        <button type="button" class="try-toggle" data-provider="acme" aria-pressed="true">SAML</button>
+                        <button type="button" class="try-toggle" data-provider="magic-link" aria-pressed="false">Magic link</button>
+                        <button type="button" class="try-toggle" data-provider="passkey" aria-pressed="false">Passkey</button>
+                    </div>
+
+                    <div class="try-panes">
+                        <div class="rl-column rl-gap-m try-column try-backend">
+                            <p class="section-label rl-text-center try-caption">Backend</p>
+                            <div class="code-window rl-column rl-height-fill try-code">
+                                <div class="code-titlebar"><span class="code-filename">Program.cs</span></div>
+                                <div class="code-body" role="group" aria-label="Program.cs" tabindex="0"><span class="try-line">builder.Services</span><span class="try-line">    .AddAuthStack(builder.Configuration)</span><span class="try-line">    .AddAllStoresEfCore();</span><span class="try-line"> </span><span class="try-line">var app = builder.Build();</span><span class="try-line">app.MapOAuthRoutes(<span class="t-val">"authstack"</span>);</span></div>
+                                <div class="code-titlebar try-file"><span class="code-filename">appsettings.json</span></div>
+                                <div class="code-body rl-height-fill try-scroll" role="group" aria-label="appsettings.json" tabindex="0" data-try-settings><span class="try-line"><span class="t-attr">"AuthStack"</span>: {</span><span class="try-line">    <span class="t-cmt">// JwtSecret, JwtIssuer,</span></span><span class="try-line">    <span class="t-cmt">// BackendUrl, FrontendUrl</span></span><span class="try-line">    <span class="t-attr">"Providers"</span>: {</span><span class="try-line">        <span class="t-attr">"google"</span>: {</span><span class="try-line">            <span class="t-attr">"Type"</span>: <span class="t-val">"oidc"</span>,</span><span class="try-line">            <span class="t-attr">"ClientId"</span>: <span class="t-val">"…"</span>,</span><span class="try-line">            <span class="t-attr">"ClientSecret"</span>: <span class="t-val">"…"</span></span><span class="try-line">        },</span><span class="try-line">        <span class="t-attr">"microsoft"</span>: {</span><span class="try-line">            <span class="t-attr">"Type"</span>: <span class="t-val">"oidc"</span>,</span><span class="try-line">            <span class="t-attr">"ClientId"</span>: <span class="t-val">"…"</span>,</span><span class="try-line">            <span class="t-attr">"ClientSecret"</span>: <span class="t-val">"…"</span>,</span><span class="try-line">            <span class="t-attr">"Tenant"</span>: <span class="t-val">"…"</span>,</span><span class="try-line">            <span class="t-attr">"EmailTrust"</span>: [ … ]</span><span class="try-line">        },</span><span class="try-line">        <span class="t-attr">"acme"</span>: {</span><span class="try-line">            <span class="t-attr">"Type"</span>: <span class="t-val">"saml"</span>,</span><span class="try-line">            <span class="t-attr">"SpEntityId"</span>: <span class="t-val">"…"</span>,</span><span class="try-line">            <span class="t-attr">"MetadataUrl"</span>: <span class="t-val">"…"</span>,</span><span class="try-line">            <span class="t-attr">"EmailDomains"</span>: [ … ]</span><span class="try-line">        }</span><span class="try-line">    }</span><span class="try-line">}</span></div>
+                            </div>
+                        </div>
+                        <div class="rl-column rl-gap-m try-column try-frontend">
+                            <p class="section-label rl-text-center try-caption">Frontend</p>
+                            <div class="code-window rl-column rl-height-fill try-code">
+                                <div class="code-titlebar"><span class="code-filename">main.ts</span></div>
+                                <div class="code-body rl-height-fill try-scroll" role="group" aria-label="main.ts" tabindex="0" data-try-items><span class="try-line">configure({</span><span class="try-line">    <span class="t-cmt">// baseUrl and redirects</span></span><span class="try-line">    <span class="t-attr">signInItems</span>: [</span><span class="try-line">        {</span><span class="try-line">            <span class="t-attr">id</span>: <span class="t-val">'google'</span>,</span><span class="try-line">            <span class="t-attr">label</span>: <span class="t-val">'Continue with Google'</span>,</span><span class="try-line">        },</span><span class="try-line">        {</span><span class="try-line">            <span class="t-attr">id</span>: <span class="t-val">'microsoft'</span>,</span><span class="try-line">            <span class="t-attr">label</span>: <span class="t-val">'Continue with Microsoft'</span>,</span><span class="try-line">        },</span><span class="try-line">        { <span class="t-attr">type</span>: <span class="t-val">'divider'</span>, <span class="t-attr">label</span>: <span class="t-val">'or'</span> },</span><span class="try-line">        {</span><span class="try-line">            <span class="t-attr">id</span>: <span class="t-val">'acme'</span>,</span><span class="try-line">            <span class="t-attr">label</span>: <span class="t-val">'Sign in with Acme SSO'</span>,</span><span class="try-line">        },</span><span class="try-line">    ],</span><span class="try-line">});</span></div>
+                                <div class="code-titlebar try-file"><span class="code-filename">sign-in.html</span></div>
+                                <div class="code-body" role="group" aria-label="sign-in.html" tabindex="0"><span class="try-line try-context"><span class="t-tag">&lt;h1&gt;</span>Sign in<span class="t-tag">&lt;/h1&gt;</span></span><span class="try-line try-added"><span class="t-tag">&lt;authstack-sign-in&gt;&lt;/authstack-sign-in&gt;</span></span><span class="try-line try-context"><span class="t-tag">&lt;p&gt;</span></span><span class="try-line try-context">    By signing in, you agree to our</span><span class="try-line try-context">    <span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-val">"/terms"</span><span class="t-tag">&gt;</span>terms<span class="t-tag">&lt;/a&gt;</span>.</span><span class="try-line try-context"><span class="t-tag">&lt;/p&gt;</span></span></div>
+                            </div>
+                        </div>
+                        <div class="rl-column rl-gap-m try-column try-result">
+                            <p class="section-label rl-text-center try-caption">Result</p>
+                            <div class="code-window rl-column rl-height-fill page-frame" data-sign-in-page>
+                                <div class="code-titlebar"><span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span><span class="code-filename">app.example.com/sign-in</span></div>
+                                <div class="rl-column rl-justify-center rl-height-fill page-frame-body">
+                                    <div class="try-stage">
+                                        <div class="rl-column rl-gap-l try-ghost" aria-hidden="true" inert>
+                                            <p class="page-frame-heading">Sign in</p>
+                                            <div class="rl-column rl-gap-m" data-try-ghost></div>
+                                            <p class="page-frame-terms">By signing in, you agree to our <span class="page-frame-link">terms</span>.</p>
+                                        </div>
+                                        <div class="rl-column rl-gap-l">
+                                            <p class="page-frame-heading">Sign in</p>
+                                            <div data-hero-preview aria-hidden="true"></div>
+                                            <p class="page-frame-terms">By signing in, you agree to our <span class="page-frame-link">terms</span>.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container rl-column rl-gap-2xl">
+                <p class="section-label rl-text-center">Highlights</p>
+                <div class="rl-grid rl-grid-fit-2xl rl-gap-l">
+
+                    <!-- Providers -->
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                        </div>
+                        <p class="doc-card-title">Providers are configuration</p>
+                        <p class="doc-card-body">Google, GitHub, Microsoft, other OIDC providers, or a SAML identity provider such as Okta or Entra ID, each one a block in <code>appsettings.json</code>, plus sign-in by magic link.</p>
+                    </div>
+
+                    <!-- Passkeys -->
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                        </div>
+                        <p class="doc-card-title">Passkeys after the first sign-in</p>
+                        <p class="doc-card-body">A person signs in by magic link or a provider, then adds a passkey and signs in with it from then on. The same tap can unlock a key your app keeps.</p>
+                    </div>
+
+                    <!-- Sessions -->
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        </div>
+                        <p class="doc-card-title">Sessions that rotate</p>
+                        <p class="doc-card-body">A rotating HttpOnly refresh cookie and a short-lived access token.</p>
+                    </div>
+
+                    <!-- Storage -->
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <p class="doc-card-title">Your database</p>
+                        <p class="doc-card-body">Users and sessions stay in your own store: EF Core, DynamoDB, Redis beside a user store, or one you write.</p>
+                    </div>
+
+                    <!-- Admin area -->
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <p class="doc-card-title">An admin area in the package</p>
+                        <p class="doc-card-body">Sign-in statistics, the user list, each user's sessions and a lock button, at every license tier.</p>
+                    </div>
+
+                    <!-- Licensing -->
+                    <div class="doc-card">
+                        <div class="doc-card-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        </div>
+                        <p class="doc-card-title">Licensed by revenue, per organization</p>
+                        <p class="doc-card-body">Free for personal projects, open-source development and companies under $1M annual revenue. Above that, one license covers your whole organization. <a href="/pricing/" class="link-quiet">See pricing.</a></p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+    <product-footer product="authstack" data-prerendered>
+            <footer>
+                
+                <div class="footer-columns">
+                    
+                    <div class="rl-grid rl-grid-fit-m rl-gap-xl">
+                        
+            <div class="rl-column">
+                <a href="/" class="footer-logo">
+                    <img alt="" class="footer-logo-mark" src="/assets/images/authstack-mark.svg">
+                    <span class="footer-logo-word">AuthStack</span>
+                </a>
+            </div>
+        
+                        
+                        
+            <div class="rl-column rl-gap-xl">
+                <div class="rl-column rl-gap-s">
+                    <span class="footer-heading">Packages</span>
+                    <div class="rl-column rl-gap-m">
+                        
+                            <div class="rl-row rl-nowrap rl-gap-m rl-align-center">
+                                <a class="footer-sdk" target="_blank" rel="noopener noreferrer" href="https://github.com/authstackid/authstack-dotnet">ASP.NET Core</a>
+                                
+                                        <span class="footer-sdk-sep" aria-hidden="true">/</span>
+                                        <span class="footer-links footer-sdk-links">
+                                            <a target="_blank" rel="noopener noreferrer" href="https://www.nuget.org/packages/AuthStack">NuGet</a>
+                                        </span>
+                                    
+                            </div>
+                        
+                            <div class="rl-row rl-nowrap rl-gap-m rl-align-center">
+                                <a class="footer-sdk" target="_blank" rel="noopener noreferrer" href="https://github.com/authstackid/authstack-ui">Web components</a>
+                                
+                                        <span class="footer-sdk-sep" aria-hidden="true">/</span>
+                                        <span class="footer-links footer-sdk-links">
+                                            <a target="_blank" rel="noopener noreferrer" href="https://www.npmjs.com/package/@authstackid/authstack-ui">npm</a>
+                                        </span>
+                                    
+                            </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        
+                        
+            <div class="rl-column rl-gap-s">
+                <span class="footer-heading">Documentation</span>
+                <div class="rl-column rl-gap-m footer-links">
+                    <a href="/docs/start/quick-start/">Quick start</a><a href="/docs/concepts/auth-flow/">Auth flow</a><a href="/docs/backend/setup/">Backend setup</a><a href="/docs/frontend/setup/">Frontend setup</a><a href="/docs/frontend/components/">Web components</a><a href="/docs/providers/">Providers</a>
+                </div>
+            </div>
+        
+            <div class="rl-column rl-gap-s">
+                <span class="footer-heading">Licensing</span>
+                <div class="rl-column rl-gap-m footer-links">
+                    <a href="/pricing/">Pricing</a><a href="/license/">License</a><a target="_blank" rel="noopener noreferrer" href="mailto:license@authstack.id">Contact us</a>
+                </div>
+            </div>
+        
+            <div class="rl-column rl-gap-s">
+                <span class="footer-heading">Company</span>
+                <div class="rl-column rl-gap-m footer-links">
+                    <a target="_blank" rel="noopener noreferrer" href="https://my-pre.codesense.dev">Customer portal</a><a target="_blank" rel="noopener noreferrer" href="https://pre.codesense.dev/terms/">Terms of Service</a><a target="_blank" rel="noopener noreferrer" href="https://pre.codesense.dev/privacy/">Privacy Policy</a><a target="_blank" rel="noopener noreferrer" href="https://pre.codesense.dev/refunds/">Refund Policy</a>
+                </div>
+            </div>
+        
+                    </div>
+                </div>
+                <div class="footer-baseline">
+                    <p class="footer-copy">© 2026 Codesense LLC</p>
+                </div>
+            </footer>
+        </product-footer>
+</body>
+</html>

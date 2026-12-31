@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc class="astro-cltdqcnj"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>OAuth vs OIDC: what each does and how sign-in works</title><link rel="canonical" href="https://authstack.id/guides/sign-in-methods/oauth-oidc/"/><link rel="sitemap" href="/guides/sitemap-index.xml"/><script defer src="/assets/js/analytics.js" data-client-id="0e5e9206-7654-4324-942d-acb56810ca49"></script><link rel="shortcut icon" href="/guides/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.3.5"/><meta name="generator" content="Starlight v0.42.4"/><meta property="og:type" content="article"/><meta property="og:url" content="https://authstack.id/guides/sign-in-methods/oauth-oidc/"/><meta property="og:locale" content="en"/><meta property="og:description" content="OAuth 2.0 lets an app use an API for a person, and OpenID Connect adds who the person is. The sign-in step by step, and what building it safely takes."/><meta property="og:site_name" content="AuthStack Guides"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="OAuth 2.0 lets an app use an API for a person, and OpenID Connect adds who the person is. The sign-in step by step, and what building it safely takes."/><meta property="og:title" content="OAuth vs OIDC: what each does and how sign-in works"/><script>(function(){const storageKey = "cs-theme";
+
+    let theme = 'dark';
+    try
+    {
+        const cookie = document.cookie.split('; ').find(c => c.startsWith(`${storageKey}=`))?.split('=')[1];
+        if ((cookie ?? localStorage.getItem(storageKey)) === 'light') theme = 'light';
+    }
+    catch { /* storage blocked: the page stays dark */ }
+    document.documentElement.dataset.theme = theme;
+})();</script><link rel="stylesheet" href="/guides/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/guides/_astro/common.-7o3KhHN.css"><style>@layer starlight.components{.card-grid:where(.astro-64voxi4r){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-64voxi4r)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-64voxi4r){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-64voxi4r){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-64voxi4r)>:nth-child(2n){transform:translateY(var(--stagger-height))}}.sl-link-card:where(.astro-vrrvea4g){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-vrrvea4g){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-vrrvea4g):before{content:"";position:absolute;inset:0}.stack:where(.astro-vrrvea4g){flex-direction:column;gap:.5rem}.title:where(.astro-vrrvea4g){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-vrrvea4g){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-vrrvea4g){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-vrrvea4g):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-vrrvea4g):hover .icon:where(.astro-vrrvea4g){color:var(--sl-color-white)}}
+@layer starlight.components{svg:where(.astro-txmojpoz){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+</style><script type="module" src="/guides/_astro/page.Dwipeu-R.js"></script><style>.sequence:where(.astro-d76yb33h){border:1px solid var(--docs-hairline);background-color:var(--sl-color-bg-nav);border-radius:1px;margin-block:1.5rem}.scroller:where(.astro-d76yb33h){overflow-x:auto}.scroller:where(.astro-d76yb33h):focus-visible{outline:2px solid var(--brand);outline-offset:-2px}svg:where(.astro-d76yb33h){width:100%;min-width:40rem;height:auto;font-family:var(--sl-font-system);display:block}.lane-box:where(.astro-d76yb33h){fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}.lane-label:where(.astro-d76yb33h){fill:var(--sl-color-white);font-size:14px;font-weight:600}.lane-detail:where(.astro-d76yb33h){fill:var(--sl-color-gray-2);font-size:12px}.lifeline:where(.astro-d76yb33h){stroke:var(--sl-color-gray-4);stroke-dasharray:3 5}.arrow:where(.astro-d76yb33h){stroke:var(--sl-color-gray-2);stroke-width:1.5px}.arrow:where(.astro-d76yb33h).reply{stroke-dasharray:6 4}.arrow:where(.astro-d76yb33h).direct{stroke:var(--sl-color-accent-high)}.head:where(.astro-d76yb33h){fill:var(--sl-color-gray-2)}.head:where(.astro-d76yb33h).direct{fill:var(--sl-color-accent-high)}.label:where(.astro-d76yb33h){fill:var(--sl-color-gray-1);paint-order:stroke;stroke:var(--sl-color-bg-nav);stroke-width:6px;stroke-linejoin:round;font-size:13px}.note-box:where(.astro-d76yb33h){fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent)}.note-text:where(.astro-d76yb33h){fill:var(--sl-color-white);font-size:13px}.step-circle:where(.astro-d76yb33h){fill:var(--sl-color-bg-nav);stroke:var(--sl-color-gray-3)}.step-number:where(.astro-d76yb33h){fill:var(--sl-color-gray-1);font-size:11px;font-weight:600}figcaption:where(.astro-d76yb33h){border-top:1px solid var(--docs-hairline);color:var(--sl-color-gray-2);font-size:var(--sl-text-xs);padding:.5rem 1rem}
+</style></head><body class="astro-cltdqcnj"><a class="sl-skip-link astro-xvwq5uc4" href="#_top">Skip to content</a><div class="page sl-flex astro-3cylnv2e"><header class="header astro-3cylnv2e"><div class="header astro-bj6afxue"><div class="title-wrapper sl-flex astro-bj6afxue"><div class="brand astro-apezf7vf"><a href="/" class="site-title astro-apezf7vf"><img src="/guides/_astro/authstack-mark.Buq4Z5C1.svg" width="229" height="229" alt="" class="astro-apezf7vf"><span class="word astro-apezf7vf" translate="no">AuthStack</span></a><div class="sections astro-apezf7vf"><a href="/docs/" class="label astro-apezf7vf">Docs</a><a href="/guides/" class="label astro-apezf7vf" aria-current="true">Guides</a></div></div></div><div class="sl-flex print:hidden astro-bj6afxue"><site-search class="astro-bj6afxue astro-ggduosw3" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-ggduosw3"><svg aria-hidden="true" class="astro-ggduosw3 astro-txmojpoz" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-ggduosw3" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-ggduosw3" style="display: none;"><kbd class="astro-ggduosw3">Ctrl</kbd><kbd class="astro-ggduosw3">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-ggduosw3"><div class="dialog-frame sl-flex astro-ggduosw3"><button data-close-modal class="sl-flex md:sl-hidden astro-ggduosw3">Cancel</button><div class="search-container astro-ggduosw3"><div id="starlight__search" class="astro-ggduosw3"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/guides/_astro/Search.astro_astro_type_script_index_0_lang.BuVW8Pdx.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-bj6afxue"><div class="sl-flex social-icons astro-bj6afxue"></div><authstack-theme-toggle class="astro-rc37knqf"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-rc37knqf"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-rc37knqf"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-rc37knqf"></path></svg></button></authstack-theme-toggle><script type="module">var e=`cs-theme`,t=class extends HTMLElement{connectedCallback(){this.querySelector(`button`)?.addEventListener(`click`,()=>{let t=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=t;try{localStorage.setItem(e,t),document.cookie=`${e}=${t}; max-age=31536000; path=/; SameSite=Lax`}catch{}})}};customElements.define(`authstack-theme-toggle`,t);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div><p class="notice astro-4qem3kxz">AuthStack is pre-release. The packages and their APIs can change between releases.</p></header><div class="main-frame astro-3cylnv2e"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-mrr5mg7d"><aside class="right-sidebar-container print:hidden astro-mrr5mg7d"><div class="right-sidebar astro-mrr5mg7d"><div class="lg:sl-hidden astro-vvryz4a4"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-ynez7agz"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-ynez7agz"><details id="starlight__mobile-toc" class="astro-ynez7agz"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-ynez7agz"><span class="toggle sl-flex astro-ynez7agz">On this page<svg aria-hidden="true" class="caret astro-ynez7agz astro-txmojpoz" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-ynez7agz"></span></summary><div class="dropdown astro-ynez7agz"><ul class="isMobile astro-jnae7vqg" style="--depth: 0;"><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#_top" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">Overview</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#oauth-access-not-identity" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">OAuth: access, not identity</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#oidc-identity-on-top" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">OIDC: identity on top</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#the-sign-in-step-by-step" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">The sign-in, step by step</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-building-it-takes" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What building it takes</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#browser-extensions" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">Browser extensions</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-authstack-does-and-what-is-yours" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What AuthStack does, and what is yours</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#in-the-docs" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">In the docs</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/guides/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-vvryz4a4"><div class="sl-container astro-vvryz4a4"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jnae7vqg" style="--depth: 0;"><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#_top" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">Overview</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#oauth-access-not-identity" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">OAuth: access, not identity</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#oidc-identity-on-top" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">OIDC: identity on top</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#the-sign-in-step-by-step" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">The sign-in, step by step</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-building-it-takes" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What building it takes</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#browser-extensions" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">Browser extensions</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-authstack-does-and-what-is-yours" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What AuthStack does, and what is yours</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#in-the-docs" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">In the docs</span></a></li></ul></nav></starlight-toc><script type="module" src="/guides/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-mrr5mg7d"><main data-pagefind-body class="astro-cltdqcnj" lang="en" dir="ltr"><div class="content-panel astro-xwdpqfff"><div class="sl-container astro-xwdpqfff"><h1 id="_top" class="astro-jfilrkez">OAuth and OIDC</h1></div></div><div class="content-panel astro-xwdpqfff"><div class="sl-container astro-xwdpqfff"><div class="sl-markdown-content">
+<p>OAuth 2.0 and OpenID Connect (OIDC) are behind most “Sign in with Google”
+buttons. OAuth was made for one job: letting an app use an API for a
+person without the person’s password. OIDC is a layer on top of it that
+adds what sign-in needs: a signed statement of who the person is.</p>
+<p><a href="/guides/sign-in-methods/">All sign-in methods</a> compares them with SAML,
+magic links and passkeys.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="oauth-access-not-identity">OAuth: access, not identity</h2><a class="sl-anchor-link" href="#oauth-access-not-identity"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “OAuth: access, not identity”</span></a></div>
+<p>Before OAuth, an app that wanted to read your calendar asked for your
+Google password. OAuth puts a token in its place. The person approves the
+app at the provider, and the app gets an <strong>access token</strong> that opens only
+what the person approved (the scopes), for a limited time.</p>
+<p>The access token is for the provider’s API. It doesn’t say who the person
+is, and the app isn’t meant to read it: to many providers it is a string
+with no meaning outside their servers. An app that signs people in with
+OAuth alone calls the provider’s API with the token and asks whose it is,
+such as GitHub’s <code dir="auto">/user</code>. That works, but each provider has its own API
+and its own answer, and nothing standard says whether the email address
+in it was ever checked.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="oidc-identity-on-top">OIDC: identity on top</h2><a class="sl-anchor-link" href="#oidc-identity-on-top"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “OIDC: identity on top”</span></a></div>
+<p>OpenID Connect makes that last step standard. The flow is OAuth’s, with
+the <code dir="auto">openid</code> scope, and the provider returns an <strong>ID token</strong> beside the
+access token. The ID token is a JSON Web Token (JWT) the provider signs,
+and it names:</p>
+<ul>
+<li>the person, as an id that never changes (<code dir="auto">sub</code>)</li>
+<li>the provider that issued it (<code dir="auto">iss</code>) and the app it was issued to (<code dir="auto">aud</code>)</li>
+<li>when it expires (<code dir="auto">exp</code>)</li>
+<li>with the <code dir="auto">email</code> scope, often the address and whether the provider
+checked it (<code dir="auto">email</code>, <code dir="auto">email_verified</code>); some providers give these only
+from a separate userinfo endpoint</li>
+</ul>
+<p>The app checks the signature with the provider’s published keys and reads
+the person from the token, with no further call. OIDC also makes setup
+standard: one address, <code dir="auto">/.well-known/openid-configuration</code>, lists a
+provider’s endpoints and keys, so setting up one provider is much like
+setting up the next.</p>
+<table>
+<thead>
+<tr>
+<th>Compared</th>
+<th>OAuth 2.0</th>
+<th>OpenID Connect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers</td>
+<td>What may this app do at the API?</td>
+<td>Who is this person?</td>
+</tr>
+<tr>
+<td>What the app gets</td>
+<td>An access token, for the API</td>
+<td>An ID token, for the app, and an access token</td>
+</tr>
+<tr>
+<td>Who the person is</td>
+<td>From the provider’s own API</td>
+<td><code dir="auto">sub</code>, and often the email claims, in the ID token</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td>Each provider’s own endpoints</td>
+<td>A discovery document and published keys</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>GitHub</td>
+<td>Google, Microsoft, Okta, Entra ID, Keycloak</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-sign-in-step-by-step">The sign-in, step by step</h2><a class="sl-anchor-link" href="#the-sign-in-step-by-step"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The sign-in, step by step”</span></a></div>
+<p>Both use the authorization code flow with PKCE: the provider hands the
+browser a short-lived code, and the app trades it for tokens directly.</p>
+<figure class="sequence not-content astro-d76yb33h"><div class="scroller astro-d76yb33h" tabindex="0"><svg viewBox="0 0 740 548" role="img" aria-label="OAuth and OIDC sign-in, step by step" class="astro-d76yb33h"><defs class="astro-d76yb33h"><marker id="oauth-and-oidc-sign-in-step-by-step-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="astro-d76yb33h"><path class="head astro-d76yb33h" d="M0,0 L10,5 L0,10 z"></path></marker><marker id="oauth-and-oidc-sign-in-step-by-step-head-direct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="astro-d76yb33h"><path class="head direct astro-d76yb33h" d="M0,0 L10,5 L0,10 z"></path></marker></defs><g class="astro-d76yb33h"><line class="lifeline astro-d76yb33h" x1="140" y1="64" x2="140" y2="540"></line><rect class="lane-box astro-d76yb33h" x="40" y="12" width="200" height="52" rx="4"></rect><text class="lane-label astro-d76yb33h" x="140" y="34" text-anchor="middle">Your app</text><text class="lane-detail astro-d76yb33h" x="140" y="52" text-anchor="middle">the backend</text></g><g class="astro-d76yb33h"><line class="lifeline astro-d76yb33h" x1="388" y1="64" x2="388" y2="540"></line><rect class="lane-box astro-d76yb33h" x="288" y="12" width="200" height="52" rx="4"></rect><text class="lane-label astro-d76yb33h" x="388" y="34" text-anchor="middle">Browser</text><text class="lane-detail astro-d76yb33h" x="388" y="52" text-anchor="middle">the person</text></g><g class="astro-d76yb33h"><line class="lifeline astro-d76yb33h" x1="636" y1="64" x2="636" y2="540"></line><rect class="lane-box astro-d76yb33h" x="536" y="12" width="200" height="52" rx="4"></rect><text class="lane-label astro-d76yb33h" x="636" y="34" text-anchor="middle">Provider</text><text class="lane-detail astro-d76yb33h" x="636" y="52" text-anchor="middle">Google, GitHub, Okta</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="110" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="114" text-anchor="middle">1</text><line class="arrow astro-d76yb33h" x1="386" y1="110" x2="142" y2="110" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="96" text-anchor="middle">Click &quot;Sign in with Google&quot;</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="168" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="172" text-anchor="middle">2</text><line class="arrow astro-d76yb33h" x1="142" y1="168" x2="386" y2="168" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="138" text-anchor="middle">Redirect to the provider:</text><text class="label astro-d76yb33h" x="264" y="154" text-anchor="middle">state, PKCE challenge, nonce</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="210" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="214" text-anchor="middle">3</text><line class="arrow astro-d76yb33h" x1="390" y1="210" x2="634" y2="210" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="512" y="196" text-anchor="middle">Authorization request</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="242" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="246" text-anchor="middle">4</text><rect class="note-box astro-d76yb33h" x="487.2" y="228" width="244.8" height="28" rx="4"></rect><text class="note-text astro-d76yb33h" x="609.6" y="247" text-anchor="middle">The person signs in and approves</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="296" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="300" text-anchor="middle">5</text><line class="arrow astro-d76yb33h" x1="634" y1="296" x2="390" y2="296" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="512" y="282" text-anchor="middle">Redirect back: code and state</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="338" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="342" text-anchor="middle">6</text><line class="arrow astro-d76yb33h" x1="386" y1="338" x2="142" y2="338" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="324" text-anchor="middle">Callback: code and state</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="380" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="384" text-anchor="middle">7</text><line class="arrow direct astro-d76yb33h" x1="142" y1="380" x2="634" y2="380" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head-direct)"></line><text class="label astro-d76yb33h" x="388" y="366" text-anchor="middle">Code, PKCE verifier, client secret</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="422" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="426" text-anchor="middle">8</text><line class="arrow reply direct astro-d76yb33h" x1="634" y1="422" x2="142" y2="422" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head-direct)"></line><text class="label astro-d76yb33h" x="388" y="408" text-anchor="middle">Access token, ID token</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="462" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="466" text-anchor="middle">9</text><rect class="note-box astro-d76yb33h" x="44" y="440" width="203.4" height="44" rx="4"></rect><text class="note-text astro-d76yb33h" x="145.7" y="459" text-anchor="middle">Check the ID token,</text><text class="note-text astro-d76yb33h" x="145.7" y="475" text-anchor="middle">find or create the account</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="524" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="528" text-anchor="middle">10</text><line class="arrow astro-d76yb33h" x1="142" y1="524" x2="386" y2="524" marker-end="url(#oauth-and-oidc-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="510" text-anchor="middle">Session cookie</text></g></svg></div><figcaption class="astro-d76yb33h">Solid arrows are requests and redirects. Dashed arrows are answers. Blue arrows go from server to server, not through the browser.</figcaption></figure>
+<ol>
+<li>The person clicks the provider’s button in your app.</li>
+<li>The app redirects the browser to the provider’s authorization page with
+its client id, the redirect URI registered with the provider, the
+scopes (<code dir="auto">openid email profile</code> for OIDC), and three values it makes for
+this sign-in: a random <code dir="auto">state</code>, a PKCE code challenge and, for OIDC, a
+<code dir="auto">nonce</code>. It keeps them where the callback will find them, tied to this
+browser.</li>
+<li>The browser opens the provider’s page.</li>
+<li>The person signs in there, however the provider asks, and approves the
+app the first time. The app never sees their password.</li>
+<li>The provider redirects the browser back to the redirect URI with a
+one-time <code dir="auto">code</code> and the <code dir="auto">state</code>.</li>
+<li>The browser brings both to the app, which checks that the <code dir="auto">state</code> is
+the one it made for this browser.</li>
+<li>The app sends the code to the provider’s token endpoint, server to
+server, with the PKCE verifier and its client secret.</li>
+<li>The provider checks all three and answers with an access token and, for
+OIDC, an ID token.</li>
+<li>The app checks the ID token and finds the person’s account, or creates
+one. With OAuth alone, it asks the provider’s API who the person is
+instead.</li>
+<li>The app starts its own session, usually a cookie. The provider’s
+tokens have done their job.</li>
+</ol>
+<p>Steps 2 to 6 pass through the browser, where a URL can be read, logged or
+changed, so nothing there is trusted on its own. The code is worth
+nothing without the verifier and the secret, which only step 7 carries,
+and that step doesn’t touch the browser.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-building-it-takes">What building it takes</h2><a class="sl-anchor-link" href="#what-building-it-takes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What building it takes”</span></a></div>
+<p>Each point below answers an attack that has been used on real sign-ins.</p>
+<ul>
+<li><strong><code dir="auto">state</code>, so the callback belongs to this browser.</strong> Without it, an
+attacker can send a victim the callback of the attacker’s own sign-in.
+The victim ends up signed in to the attacker’s account, and what they
+save there goes to the attacker (login CSRF). The <code dir="auto">state</code> is random,
+tied to the browser that started, by a cookie, and accepted once.</li>
+<li><strong>PKCE, so a stolen code is useless.</strong> The code travels through the
+browser, and can leak through history, a log, a malicious extension or
+another app that claims the redirect URI. With PKCE (RFC 7636) the app
+sends a hash of a random verifier in step 2 and the verifier itself in
+step 7, so only the app that started the sign-in can redeem the code.
+It is required for apps that can’t keep a secret, such as single-page
+apps, mobile apps and browser extensions, and the OAuth security best
+practice (RFC 9700) asks for it in every app.</li>
+<li><strong>Every check on the ID token.</strong> The signature, with the key the
+provider publishes for the token’s <code dir="auto">kid</code>: providers rotate their keys,
+so cache them, and fetch again when a token names one you don’t have.
+<code dir="auto">iss</code> is the provider. <code dir="auto">aud</code> is your client id, since a token issued to
+another app must not sign anyone in to yours. <code dir="auto">exp</code> hasn’t passed, with
+a minute or so of leeway for clocks. <code dir="auto">nonce</code> is the one from step 2, so
+an old token can’t be replayed.</li>
+<li><strong>An email address the provider checked.</strong> Matching accounts by address
+is only safe when the provider proved it, and <code dir="auto">email_verified</code> says so
+for most OIDC providers. Not all of them mean the same by it. In
+Microsoft Entra ID the <code dir="auto">email</code> claim is a value a tenant’s admin can
+set, and apps that trusted it have been signed in to as someone else.
+With OAuth alone, the app asks the provider’s API, such as GitHub’s list
+of the person’s verified addresses.</li>
+<li><strong>Exact redirect URIs.</strong> Register the full callback URI with the
+provider, with no wildcard: a looser match lets a code go somewhere
+else. On your side, check where the person goes after sign-in, such as
+a <code dir="auto">returnTo</code> parameter, or the sign-in becomes an open redirect.</li>
+<li><strong>No tokens in URLs.</strong> The implicit flow, which returned tokens in the
+URL, is deprecated: URLs end up in history, logs and <code dir="auto">Referer</code> headers.
+After the callback, keep your own tokens in cookies and response bodies.</li>
+<li><strong>One integration for each provider.</strong> Each has its own app
+registration, client secret, scopes and quirks: GitHub has no OIDC for
+sign-in, and Microsoft splits accounts into tenants. Client secrets
+expire on some providers and have to be replaced in time.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="browser-extensions">Browser extensions</h2><a class="sl-anchor-link" href="#browser-extensions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Browser extensions”</span></a></div>
+<p>A browser extension can sign in with the same providers, but the answer
+can’t come back to a page of your app. Browsers give extensions a
+sign-in window of their own, <code dir="auto">chrome.identity.launchWebAuthFlow</code> in
+Chrome and <code dir="auto">browser.identity.launchWebAuthFlow</code> in Firefox. It opens the
+sign-in and hands the final redirect to the extension, at an address
+that belongs to it, such as <code dir="auto">https://&lt;extension-id&gt;.chromiumapp.org/</code>.</p>
+<p>Two things change:</p>
+<ul>
+<li><strong>The extension keeps no secret.</strong> Its code is on every user’s machine,
+so it is a public client. It runs the sign-in through your backend,
+which holds the client secret and talks to the provider, and only the
+result comes back to the extension.</li>
+<li><strong>The result must reach only your extension.</strong> Anyone can send a
+signed-in person a link that starts a sign-in, and a provider signs a
+returning person in without asking again, so whoever made the link must
+not be able to collect what comes back. Two checks together stop it.
+The result goes only to a redirect URI you listed, which is your
+extension’s, inside the person’s own browser. And it is redeemed only
+with a PKCE verifier the extension made and never sent, so a copy of
+the result is useless on its own.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-authstack-does-and-what-is-yours">What AuthStack does, and what is yours</h2><a class="sl-anchor-link" href="#what-authstack-does-and-what-is-yours"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What AuthStack does, and what is yours”</span></a></div>
+<p>AuthStack runs this flow for Google, GitHub, Microsoft and other OIDC
+providers that have discovery and put the address in the ID token, from a
+few lines of settings for each:</p>
+<ul>
+<li>PKCE with S256 on every authorization request, a signed <code dir="auto">state</code> that is
+valid for 5 minutes, accepted once and tied to a cookie in the browser
+that started, and the OIDC <code dir="auto">nonce</code> checked against the ID token</li>
+<li>the ID token checked against the provider’s published keys, which it
+fetches again when they rotate</li>
+<li>a provider either returns a verified address or the sign-in fails:
+<code dir="auto">email_verified</code> for Google and other OIDC providers, GitHub’s API for
+GitHub, and for Microsoft the proof you choose to accept</li>
+<li>the callback address built from your configured backend URL, never from
+the request’s <code dir="auto">Host</code> header</li>
+<li>no token in a URL: the browser comes back with a one-time nonce in the
+URL fragment, which the frontend redeems with a request of its own</li>
+<li>browser extensions signed in through the same providers, with
+<code dir="auto">launchWebAuthFlow</code>, PKCE and the redirect URIs you list</li>
+</ul>
+<p>Yours: registering an app with each provider and keeping its client
+secret out of your repository, choosing which providers to offer, and
+deciding what a signed-in person may do.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="in-the-docs">In the docs</h2><a class="sl-anchor-link" href="#in-the-docs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “In the docs”</span></a></div>
+<ul>
+<li><a href="/docs/providers/">Providers</a>: Google, GitHub, Microsoft and other OIDC
+providers, and
+<a href="/docs/providers/#email-verification">how each proves the address</a></li>
+<li><a href="/docs/concepts/auth-flow/#oauth-and-oidc-sign-in">Auth flow</a>: an OAuth
+or OIDC sign-in in AuthStack, step by step, and
+<a href="/docs/concepts/auth-flow/#browser-extensions">browser extensions</a></li>
+<li><a href="/docs/backend/setup/#browser-extensions">Setup</a>: the settings for
+browser extensions</li>
+<li><a href="/docs/concepts/security/#oauth-and-oidc">Security</a>: what each
+protection stops</li>
+</ul></div><footer class="sl-flex astro-a2spmgx3"><div class="meta sl-flex astro-a2spmgx3"></div><div class="pagination-links print:hidden astro-3pxhfuws" dir="ltr"></div></footer></div></div></main></div></div></div></div><script type="module">var e=`.main-frame`;function t(){let t=document.querySelector(e);t&&!location.hash&&getComputedStyle(t).overflowY===`auto`&&(t.tabIndex=-1,t.focus({preventScroll:!0}))}var n;function r(e){let t=e.target instanceof Element?e.target.closest(`starlight-tabs [role="tab"]`):null;n=t?{tab:t,top:t.getBoundingClientRect().top}:void 0}function i(){if(!n)return;let{tab:t,top:r}=n;n=void 0;let i=t.getBoundingClientRect().top-r;i&&t.closest(e)?.scrollBy({top:i,behavior:`instant`})}for(let e of[`click`,`keydown`])document.addEventListener(e,r,!0),document.addEventListener(e,i);t();</script></body></html>

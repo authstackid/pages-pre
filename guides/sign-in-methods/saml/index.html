@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc class="astro-cltdqcnj"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>SAML single sign-on: how it works and when you need it</title><link rel="canonical" href="https://authstack.id/guides/sign-in-methods/saml/"/><link rel="sitemap" href="/guides/sitemap-index.xml"/><script defer src="/assets/js/analytics.js" data-client-id="0e5e9206-7654-4324-942d-acb56810ca49"></script><link rel="shortcut icon" href="/guides/favicon.ico" type="image/x-icon"/><meta name="generator" content="Astro v7.3.5"/><meta name="generator" content="Starlight v0.42.4"/><meta property="og:type" content="article"/><meta property="og:url" content="https://authstack.id/guides/sign-in-methods/saml/"/><meta property="og:locale" content="en"/><meta property="og:description" content="SAML 2.0 lets people sign in to business software with their work account from Okta or Entra ID. How a sign-in works, when you need it, and what it takes."/><meta property="og:site_name" content="AuthStack Guides"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="SAML 2.0 lets people sign in to business software with their work account from Okta or Entra ID. How a sign-in works, when you need it, and what it takes."/><meta property="og:title" content="SAML single sign-on: how it works and when you need it"/><script>(function(){const storageKey = "cs-theme";
+
+    let theme = 'dark';
+    try
+    {
+        const cookie = document.cookie.split('; ').find(c => c.startsWith(`${storageKey}=`))?.split('=')[1];
+        if ((cookie ?? localStorage.getItem(storageKey)) === 'light') theme = 'light';
+    }
+    catch { /* storage blocked: the page stays dark */ }
+    document.documentElement.dataset.theme = theme;
+})();</script><link rel="stylesheet" href="/guides/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/guides/_astro/common.-7o3KhHN.css"><style>@layer starlight.components{.card-grid:where(.astro-64voxi4r){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-64voxi4r)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-64voxi4r){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-64voxi4r){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-64voxi4r)>:nth-child(2n){transform:translateY(var(--stagger-height))}}.sl-link-card:where(.astro-vrrvea4g){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-vrrvea4g){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-vrrvea4g):before{content:"";position:absolute;inset:0}.stack:where(.astro-vrrvea4g){flex-direction:column;gap:.5rem}.title:where(.astro-vrrvea4g){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-vrrvea4g){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-vrrvea4g){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-vrrvea4g):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-vrrvea4g):hover .icon:where(.astro-vrrvea4g){color:var(--sl-color-white)}}
+@layer starlight.components{svg:where(.astro-txmojpoz){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em}}
+</style><script type="module" src="/guides/_astro/page.Dwipeu-R.js"></script><style>.sequence:where(.astro-d76yb33h){border:1px solid var(--docs-hairline);background-color:var(--sl-color-bg-nav);border-radius:1px;margin-block:1.5rem}.scroller:where(.astro-d76yb33h){overflow-x:auto}.scroller:where(.astro-d76yb33h):focus-visible{outline:2px solid var(--brand);outline-offset:-2px}svg:where(.astro-d76yb33h){width:100%;min-width:40rem;height:auto;font-family:var(--sl-font-system);display:block}.lane-box:where(.astro-d76yb33h){fill:var(--sl-color-gray-6);stroke:var(--sl-color-gray-5)}.lane-label:where(.astro-d76yb33h){fill:var(--sl-color-white);font-size:14px;font-weight:600}.lane-detail:where(.astro-d76yb33h){fill:var(--sl-color-gray-2);font-size:12px}.lifeline:where(.astro-d76yb33h){stroke:var(--sl-color-gray-4);stroke-dasharray:3 5}.arrow:where(.astro-d76yb33h){stroke:var(--sl-color-gray-2);stroke-width:1.5px}.arrow:where(.astro-d76yb33h).reply{stroke-dasharray:6 4}.arrow:where(.astro-d76yb33h).direct{stroke:var(--sl-color-accent-high)}.head:where(.astro-d76yb33h){fill:var(--sl-color-gray-2)}.head:where(.astro-d76yb33h).direct{fill:var(--sl-color-accent-high)}.label:where(.astro-d76yb33h){fill:var(--sl-color-gray-1);paint-order:stroke;stroke:var(--sl-color-bg-nav);stroke-width:6px;stroke-linejoin:round;font-size:13px}.note-box:where(.astro-d76yb33h){fill:var(--sl-color-accent-low);stroke:var(--sl-color-accent)}.note-text:where(.astro-d76yb33h){fill:var(--sl-color-white);font-size:13px}.step-circle:where(.astro-d76yb33h){fill:var(--sl-color-bg-nav);stroke:var(--sl-color-gray-3)}.step-number:where(.astro-d76yb33h){fill:var(--sl-color-gray-1);font-size:11px;font-weight:600}figcaption:where(.astro-d76yb33h){border-top:1px solid var(--docs-hairline);color:var(--sl-color-gray-2);font-size:var(--sl-text-xs);padding:.5rem 1rem}
+</style></head><body class="astro-cltdqcnj"><a class="sl-skip-link astro-xvwq5uc4" href="#_top">Skip to content</a><div class="page sl-flex astro-3cylnv2e"><header class="header astro-3cylnv2e"><div class="header astro-bj6afxue"><div class="title-wrapper sl-flex astro-bj6afxue"><div class="brand astro-apezf7vf"><a href="/" class="site-title astro-apezf7vf"><img src="/guides/_astro/authstack-mark.Buq4Z5C1.svg" width="229" height="229" alt="" class="astro-apezf7vf"><span class="word astro-apezf7vf" translate="no">AuthStack</span></a><div class="sections astro-apezf7vf"><a href="/docs/" class="label astro-apezf7vf">Docs</a><a href="/guides/" class="label astro-apezf7vf" aria-current="true">Guides</a></div></div></div><div class="sl-flex print:hidden astro-bj6afxue"><site-search class="astro-bj6afxue astro-ggduosw3" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-ggduosw3"><svg aria-hidden="true" class="astro-ggduosw3 astro-txmojpoz" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-ggduosw3" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-ggduosw3" style="display: none;"><kbd class="astro-ggduosw3">Ctrl</kbd><kbd class="astro-ggduosw3">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-ggduosw3"><div class="dialog-frame sl-flex astro-ggduosw3"><button data-close-modal class="sl-flex md:sl-hidden astro-ggduosw3">Cancel</button><div class="search-container astro-ggduosw3"><div id="starlight__search" class="astro-ggduosw3"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/guides/_astro/Search.astro_astro_type_script_index_0_lang.BuVW8Pdx.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group astro-bj6afxue"><div class="sl-flex social-icons astro-bj6afxue"></div><authstack-theme-toggle class="astro-rc37knqf"><button type="button" aria-label="Toggle theme" title="Toggle theme" class="astro-rc37knqf"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true" class="astro-rc37knqf"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,16.37a86.4,86.4,0,0,1,16,3V212.67a86.4,86.4,0,0,1-16,3Zm32,9.26a87.81,87.81,0,0,1,16,10.54V195.83a87.81,87.81,0,0,1-16,10.54ZM40,128a88.11,88.11,0,0,1,80-87.63V215.63A88.11,88.11,0,0,1,40,128Zm160,50.54V77.46a87.82,87.82,0,0,1,0,101.08Z" class="astro-rc37knqf"></path></svg></button></authstack-theme-toggle><script type="module">var e=`cs-theme`,t=class extends HTMLElement{connectedCallback(){this.querySelector(`button`)?.addEventListener(`click`,()=>{let t=document.documentElement.dataset.theme===`dark`?`light`:`dark`;document.documentElement.dataset.theme=t;try{localStorage.setItem(e,t),document.cookie=`${e}=${t}; max-age=31536000; path=/; SameSite=Lax`}catch{}})}};customElements.define(`authstack-theme-toggle`,t);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div><p class="notice astro-4qem3kxz">AuthStack is pre-release. The packages and their APIs can change between releases.</p></header><div class="main-frame astro-3cylnv2e"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-mrr5mg7d"><aside class="right-sidebar-container print:hidden astro-mrr5mg7d"><div class="right-sidebar astro-mrr5mg7d"><div class="lg:sl-hidden astro-vvryz4a4"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-ynez7agz"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-ynez7agz"><details id="starlight__mobile-toc" class="astro-ynez7agz"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-ynez7agz"><span class="toggle sl-flex astro-ynez7agz">On this page<svg aria-hidden="true" class="caret astro-ynez7agz astro-txmojpoz" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-ynez7agz"></span></summary><div class="dropdown astro-ynez7agz"><ul class="isMobile astro-jnae7vqg" style="--depth: 0;"><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#_top" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">Overview</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#when-you-need-it" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">When you need it</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#how-it-differs-from-oidc" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">How it differs from OIDC</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#the-sign-in-step-by-step" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">The sign-in, step by step</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-building-it-takes" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What building it takes</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-authstack-does-and-what-is-yours" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What AuthStack does, and what is yours</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#in-the-docs" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">In the docs</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/guides/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-vvryz4a4"><div class="sl-container astro-vvryz4a4"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jnae7vqg" style="--depth: 0;"><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#_top" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">Overview</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#when-you-need-it" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">When you need it</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#how-it-differs-from-oidc" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">How it differs from OIDC</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#the-sign-in-step-by-step" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">The sign-in, step by step</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-building-it-takes" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What building it takes</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#what-authstack-does-and-what-is-yours" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">What AuthStack does, and what is yours</span></a></li><li style="--depth: 0;" class="astro-jnae7vqg"><a href="#in-the-docs" style="--depth: 0;" class="astro-jnae7vqg"><span style="--depth: 0;" class="astro-jnae7vqg">In the docs</span></a></li></ul></nav></starlight-toc><script type="module" src="/guides/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-mrr5mg7d"><main data-pagefind-body class="astro-cltdqcnj" lang="en" dir="ltr"><div class="content-panel astro-xwdpqfff"><div class="sl-container astro-xwdpqfff"><h1 id="_top" class="astro-jfilrkez">SAML</h1></div></div><div class="content-panel astro-xwdpqfff"><div class="sl-container astro-xwdpqfff"><div class="sl-markdown-content">
+<p>SAML 2.0, the Security Assertion Markup Language, is how most companies’
+people sign in to the business software the company buys. The company
+runs an <strong>identity provider</strong> (IdP), such as Okta, Microsoft Entra ID or
+Google Workspace, which holds every employee’s account. Your app is the
+<strong>service provider</strong> (SP), and it trusts the IdP to say who someone is.
+SAML dates from 2005 and its messages are XML, and it is still what a
+company’s IT asks for by name.</p>
+<p><a href="/guides/sign-in-methods/">All sign-in methods</a> compares it with OAuth,
+OIDC, magic links and passkeys.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="when-you-need-it">When you need it</h2><a class="sl-anchor-link" href="#when-you-need-it"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “When you need it”</span></a></div>
+<ul>
+<li><strong>You sell to companies.</strong> Their IT wants every account in one place: a
+new hire gets access through the IdP, and someone who leaves loses
+access to every app at once when their IdP account is turned off.</li>
+<li><strong>A customer’s security review asks for single sign-on.</strong> It is a line
+on most security questionnaires and procurement checklists, and SAML is
+the form every enterprise IdP supports. Most IdPs also speak OIDC, which
+does the same job in JSON, and some customers take either.</li>
+<li><strong>Not for an app for the public.</strong> A person on their own has no IdP.
+They sign in with Google, a magic link or a passkey.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-it-differs-from-oidc">How it differs from OIDC</h2><a class="sl-anchor-link" href="#how-it-differs-from-oidc"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How it differs from OIDC”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Compared</th>
+<th>OpenID Connect</th>
+<th>SAML 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Format</td>
+<td>JSON, and a signed JWT</td>
+<td>XML, signed with XML Signature</td>
+</tr>
+<tr>
+<td>The answer</td>
+<td>An ID token, fetched server to server with a code</td>
+<td>An assertion, posted through the browser</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td>A discovery URL</td>
+<td>Metadata exchanged both ways: entity ids, URLs, certificates</td>
+</tr>
+<tr>
+<td>Providers</td>
+<td>Google, Microsoft, Okta, most modern IdPs</td>
+<td>Okta, Entra ID, Google Workspace, ADFS, every enterprise IdP</td>
+</tr>
+<tr>
+<td>Who sets it up</td>
+<td>You, once for each provider</td>
+<td>Each customer’s IT admin and you, once for each customer</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-sign-in-step-by-step">The sign-in, step by step</h2><a class="sl-anchor-link" href="#the-sign-in-step-by-step"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The sign-in, step by step”</span></a></div>
+<p>The sign-in below starts in your app (SP-initiated), and its answer comes
+back through the browser.</p>
+<figure class="sequence not-content astro-d76yb33h"><div class="scroller astro-d76yb33h" tabindex="0"><svg viewBox="0 0 740 492" role="img" aria-label="SAML sign-in, step by step" class="astro-d76yb33h"><defs class="astro-d76yb33h"><marker id="saml-sign-in-step-by-step-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="astro-d76yb33h"><path class="head astro-d76yb33h" d="M0,0 L10,5 L0,10 z"></path></marker><marker id="saml-sign-in-step-by-step-head-direct" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="astro-d76yb33h"><path class="head direct astro-d76yb33h" d="M0,0 L10,5 L0,10 z"></path></marker></defs><g class="astro-d76yb33h"><line class="lifeline astro-d76yb33h" x1="140" y1="64" x2="140" y2="484"></line><rect class="lane-box astro-d76yb33h" x="40" y="12" width="200" height="52" rx="4"></rect><text class="lane-label astro-d76yb33h" x="140" y="34" text-anchor="middle">Your app</text><text class="lane-detail astro-d76yb33h" x="140" y="52" text-anchor="middle">the service provider</text></g><g class="astro-d76yb33h"><line class="lifeline astro-d76yb33h" x1="388" y1="64" x2="388" y2="484"></line><rect class="lane-box astro-d76yb33h" x="288" y="12" width="200" height="52" rx="4"></rect><text class="lane-label astro-d76yb33h" x="388" y="34" text-anchor="middle">Browser</text><text class="lane-detail astro-d76yb33h" x="388" y="52" text-anchor="middle">the person</text></g><g class="astro-d76yb33h"><line class="lifeline astro-d76yb33h" x1="636" y1="64" x2="636" y2="484"></line><rect class="lane-box astro-d76yb33h" x="536" y="12" width="200" height="52" rx="4"></rect><text class="lane-label astro-d76yb33h" x="636" y="34" text-anchor="middle">Identity provider</text><text class="lane-detail astro-d76yb33h" x="636" y="52" text-anchor="middle">Okta, Entra ID</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="110" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="114" text-anchor="middle">1</text><line class="arrow astro-d76yb33h" x1="386" y1="110" x2="142" y2="110" marker-end="url(#saml-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="96" text-anchor="middle">Sign in with SSO: work address</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="142" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="146" text-anchor="middle">2</text><rect class="note-box astro-d76yb33h" x="44" y="128" width="217.20000000000002" height="28" rx="4"></rect><text class="note-text astro-d76yb33h" x="152.60000000000002" y="147" text-anchor="middle">Pick the IdP by email domain</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="196" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="200" text-anchor="middle">3</text><line class="arrow astro-d76yb33h" x1="142" y1="196" x2="386" y2="196" marker-end="url(#saml-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="182" text-anchor="middle">Redirect with an AuthnRequest</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="238" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="242" text-anchor="middle">4</text><line class="arrow astro-d76yb33h" x1="390" y1="238" x2="634" y2="238" marker-end="url(#saml-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="512" y="224" text-anchor="middle">AuthnRequest</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="270" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="274" text-anchor="middle">5</text><rect class="note-box astro-d76yb33h" x="521.7" y="256" width="210.3" height="28" rx="4"></rect><text class="note-text astro-d76yb33h" x="626.85" y="275" text-anchor="middle">The person signs in at work</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="324" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="328" text-anchor="middle">6</text><line class="arrow astro-d76yb33h" x1="634" y1="324" x2="390" y2="324" marker-end="url(#saml-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="512" y="310" text-anchor="middle">A form with the signed response</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="366" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="370" text-anchor="middle">7</text><line class="arrow astro-d76yb33h" x1="386" y1="366" x2="142" y2="366" marker-end="url(#saml-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="352" text-anchor="middle">POST the response to the ACS URL</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="406" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="410" text-anchor="middle">8</text><rect class="note-box astro-d76yb33h" x="44" y="384" width="231" height="44" rx="4"></rect><text class="note-text astro-d76yb33h" x="159.5" y="403" text-anchor="middle">Check the signature, audience,</text><text class="note-text astro-d76yb33h" x="159.5" y="419" text-anchor="middle">request id and times</text></g><g class="astro-d76yb33h"><circle class="step-circle astro-d76yb33h" cx="22" cy="468" r="10"></circle><text class="step-number astro-d76yb33h" x="22" y="472" text-anchor="middle">9</text><line class="arrow astro-d76yb33h" x1="142" y1="468" x2="386" y2="468" marker-end="url(#saml-sign-in-step-by-step-head)"></line><text class="label astro-d76yb33h" x="264" y="454" text-anchor="middle">Session cookie</text></g></svg></div><figcaption class="astro-d76yb33h">Solid arrows are requests and redirects.</figcaption></figure>
+<ol>
+<li>The person chooses to sign in with their company account, often by
+typing their work address.</li>
+<li>The app picks the company’s IdP, from the address’s domain, or from a
+button for that customer.</li>
+<li>The app redirects the browser to the IdP’s sign-in URL with an
+<strong>AuthnRequest</strong>: a small XML message, compressed into the URL, with an
+id, that names your app as the one asking.</li>
+<li>The browser opens the IdP’s page.</li>
+<li>The person signs in there with whatever the company requires: a
+password, a second factor, a passkey. Often they are signed in already,
+and nothing is asked.</li>
+<li>The IdP answers with a page that holds a form with the <strong>SAML
+response</strong>: XML with an assertion that names the person, signed with
+the IdP’s key.</li>
+<li>The page submits the form, so the browser posts the response to your
+app’s Assertion Consumer Service (ACS) URL.</li>
+<li>The app checks the response and reads the person from it: a NameID,
+and attributes such as the email address and name.</li>
+<li>The app starts its own session.</li>
+</ol>
+<p>There is no server-to-server step. The whole answer passes through the
+browser, so its signature is all that stops someone from editing who
+they are.</p>
+<p>Many IdPs also show a dashboard of the company’s apps. A click on a tile
+there posts a response the app never asked for (IdP-initiated). It skips
+steps 1 to 4, so the app can’t tie the response to a request it made
+from this browser.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-building-it-takes">What building it takes</h2><a class="sl-anchor-link" href="#what-building-it-takes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What building it takes”</span></a></div>
+<ul>
+<li><strong>Checking the signature is where SAML breaks.</strong> A signature covers one
+element, and the app has to read exactly that element. A signature
+wrapping attack adds a second assertion, or moves the signed one, so a
+valid signature covers a decoy while the app reads the attacker’s.
+Check that the signature’s reference is the element you read, and that
+the response holds exactly one assertion. Widely used SAML libraries
+had bugs of this kind as late as 2024 and 2025, so use a maintained one
+and keep it up to date.</li>
+<li><strong>Safe XML.</strong> Read the XML with DTDs off, so a response can’t make the
+parser fetch a URL or read a local file (XML external entities).</li>
+<li><strong>Strong signatures and rotating certificates.</strong> Refuse SHA-1. The IdP
+signs with a certificate that expires, and its replacement has to reach
+your app before the old one stops, or the whole company fails to sign
+in on the day it changes. Reading the certificates from the IdP’s
+metadata URL takes the new one when the IdP publishes it.</li>
+<li><strong>The checks around the signature.</strong> The audience is your entity id,
+the destination and recipient are your ACS URL, and the issuer is the
+IdP you trust. <code dir="auto">InResponseTo</code> names a request you sent, which is
+accepted once, so a response can’t be replayed. <code dir="auto">NotBefore</code> and
+<code dir="auto">NotOnOrAfter</code> allow a little leeway for clocks: a server whose clock
+drifts fails every sign-in.</li>
+<li><strong>Responses nobody asked for.</strong> A tile’s response can be posted from
+another browser, to sign a victim in to the attacker’s account (login
+CSRF). Refuse it, or restart the sign-in from your app when one arrives,
+so it goes through steps 3 to 7 like any other.</li>
+<li><strong>Which addresses each IdP may vouch for.</strong> One customer’s IdP must not
+sign in people at another company’s domain. Tie each IdP to the email
+domains its company owns.</li>
+<li><strong>A NameID that lasts.</strong> A transient NameID is new at every sign-in.
+Take a persistent one, or the email attribute.</li>
+<li><strong>One setup for each customer.</strong> Each customer has their own IdP,
+entity id, certificate and IT admin. They need your entity id, ACS URL
+and metadata, and you need theirs. Mistakes are common, and the person
+who sees the error is rarely the one who can fix it, so the error has to
+say which check failed: the audience, the certificate or the clock.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="what-authstack-does-and-what-is-yours">What AuthStack does, and what is yours</h2><a class="sl-anchor-link" href="#what-authstack-does-and-what-is-yours"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What AuthStack does, and what is yours”</span></a></div>
+<p>AuthStack signs people in through any SAML 2.0 IdP, Okta and Entra ID
+among them. Each IdP is an entry in the settings, or a provider added in
+its admin area, which takes effect without a redeploy:</p>
+<ul>
+<li>a signature over the response or the assertion, with SHA-256 or
+stronger, by a certificate you configured or the IdP’s metadata names;
+the signed element is the one read, the response holds exactly one
+assertion, and the XML is read with DTDs prohibited</li>
+<li>the request’s id taken once, and tied to a cookie in the browser that
+started</li>
+<li>a tile’s response restarted as a sign-in from your app, so it gets the
+same checks</li>
+<li>the audience, destination, recipient and times checked, with 2 minutes
+of leeway</li>
+<li>each IdP limited to the email domains you list for it, and sign-in by
+work address, whose domain picks the IdP</li>
+<li>a setup mistake shown to the IT admin as the check that failed, and,
+with the admin area on, a record of each attempt that names the side to
+fix</li>
+</ul>
+<p>An encrypted assertion is refused, so the IdP sends it signed and
+unencrypted, over HTTPS.</p>
+<p>Yours: each customer’s IdP setup, with their IT admin, from the values
+the admin area shows for it, and choosing which customers get it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="in-the-docs">In the docs</h2><a class="sl-anchor-link" href="#in-the-docs"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “In the docs”</span></a></div>
+<ul>
+<li><a href="/docs/saml/">SAML single sign-on</a>: the settings, Okta and Entra ID step
+by step, and <a href="/docs/saml/#email-domains">email domains</a></li>
+<li><a href="/docs/saml/#finding-the-misconfigured-side">Finding the misconfigured side</a>:
+the record of attempts</li>
+<li><a href="/docs/concepts/auth-flow/#saml-single-sign-on">Auth flow</a>: a SAML
+sign-in in AuthStack, step by step</li>
+<li><a href="/docs/concepts/security/#saml">Security</a>: what each protection stops</li>
+</ul></div><footer class="sl-flex astro-a2spmgx3"><div class="meta sl-flex astro-a2spmgx3"></div><div class="pagination-links print:hidden astro-3pxhfuws" dir="ltr"></div></footer></div></div></main></div></div></div></div><script type="module">var e=`.main-frame`;function t(){let t=document.querySelector(e);t&&!location.hash&&getComputedStyle(t).overflowY===`auto`&&(t.tabIndex=-1,t.focus({preventScroll:!0}))}var n;function r(e){let t=e.target instanceof Element?e.target.closest(`starlight-tabs [role="tab"]`):null;n=t?{tab:t,top:t.getBoundingClientRect().top}:void 0}function i(){if(!n)return;let{tab:t,top:r}=n;n=void 0;let i=t.getBoundingClientRect().top-r;i&&t.closest(e)?.scrollBy({top:i,behavior:`instant`})}for(let e of[`click`,`keydown`])document.addEventListener(e,r,!0),document.addEventListener(e,i);t();</script></body></html>
